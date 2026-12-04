@@ -41,7 +41,7 @@ It is a MegaETH extension.
 ### MegaETH Node Behavior
 
 MegaEVM has no protocol-level total per-transaction gas limit (`u64::MAX`; EIP-7825 is not enabled), while enforcing a `200,000,000` protocol constant for per-transaction compute gas.
-Instead, the sequencer enforces a configurable per-transaction gas cap in the transaction pool (currently 50% of the block gas limit on both Mainnet and Testnet) to leave headroom for synthesized post-transaction native oracle update system transactions (`HighPrecisionTimestampOracle` and Chainlink) and block packing.
+Instead, the sequencer enforces a configurable per-transaction gas cap in the transaction pool (currently 50% of the block gas limit on both Mainnet and Testnet) to leave headroom for native oracle updates and block packing.
 
 The effective limit returned is `min(sequencer_txpool_max_tx_gas, head_block_gas_limit - 1_000_000)`, reserving 1,000,000 gas of headroom for the leading L1 deposit transaction.
 Because this limit is sequencer-configured rather than a protocol constant, it can change without a hardfork.
@@ -60,12 +60,18 @@ The `| Scope |` column distinguishes method failures from gateway policy errors.
 | -------- | ---------------- | ------------------- | ------------------------------------------------------------------------------------------- |
 | `-32602` | Request          | Invalid params      | Non-empty or non-array `params` supplied.                                                   |
 | `-32603` | Method           | Internal error      | Effective limit is temporarily unavailable from the sequencer and no cached value is ready. |
-| `-32005` | Transport/policy | Rate limit exceeded | The caller exceeds the public gateway's read rate budget.                                   |
+| `-32005` | Transport/policy | Rate limit exceeded | The caller exceeds the public gateway's simple read budget.                                 |
 | `-32099` | Transport/policy | Payload too large   | The request body exceeds the 128 KiB public endpoint limit.                                 |
 
 See also [Error Codes](../error-codes.md).
 
 ## Examples
+
+Endpoint: `https://mainnet.megaeth.com/rpc`
+
+Capture date: 2026-12-04
+
+Outcome: success
 
 Query the current per-transaction gas limit on MegaETH Mainnet (`https://mainnet.megaeth.com/rpc`):
 
@@ -98,3 +104,10 @@ MegaETH Testnet (`https://carrot.megaeth.com/rpc`) currently returns `0x3b9aca00
 - [Resource Limits](../../execution/resource-limits.md) — per-transaction and per-block gas and resource ceilings.
 - [Gas Model](../../execution/gas-model.md) — compute gas, storage gas, and the 200,000,000 compute gas cap.
 - [Gas Estimation](../../send-tx/gas-estimation.md) — estimating gas with `eth_estimateGas` and setting manual gas limits.
+
+## Sources
+
+- Spec: EIP-1474 for JSON-RPC framing and error conventions; this method is a MegaETH extension.
+- Code: `megaeth-labs/mega-reth#2509`
+- Code: `megaeth-labs/mega-rpc#542`
+- Probe: MegaETH Mainnet and Testnet public endpoints, 2026-12-04

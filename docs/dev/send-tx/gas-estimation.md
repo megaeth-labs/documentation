@@ -70,7 +70,7 @@ There are two workarounds:
 
 1. **Set a manual gas limit.**
    Use the `--gas-limit` flag (see [Toolchain Configuration](#toolchain-configuration) below) to skip estimation entirely and submit the transaction with a known gas value.
-   You can determine the right value by simulating the transaction locally with [`mega-evme`](debugging.md#using-mega-evme), which has no gas cap and fully implements MegaETH's gas model, and query the current per-transaction ceiling with [`mega_getMaxTxGasLimit`](../rpc/reference/mega_getMaxTxGasLimit.md).
+   You can determine the right value by simulating the transaction locally with [`mega-evme`](debugging.md#using-mega-evme), which has no gas cap and fully implements MegaETH's gas model, and by querying the current per-transaction ceiling with [`mega_getMaxTxGasLimit`](../rpc/reference/mega_getMaxTxGasLimit.md).
 2. **Use a managed RPC provider with a higher cap.**
    Managed RPC providers may use different compute and CPU-time policies for `eth_call` and `eth_estimateGas`.
    See the [RPC Providers](../tooling.md#rpc-providers) table for providers that support MegaETH.
