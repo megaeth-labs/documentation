@@ -1,5 +1,5 @@
 ---
-description: "Complete reference for the 51 JSON-RPC methods available through MegaETH's public HTTP and WebSocket endpoints."
+description: "Complete reference for the 52 JSON-RPC methods available through MegaETH's public HTTP and WebSocket endpoints."
 ---
 
 # RPC Reference
@@ -71,6 +71,7 @@ Managed providers may expose additional methods.
 | `eth_uninstallFilter`                     | Available      | Returns `false` when the filter ID does not exist.                                              |
 | `eth_unsubscribe`                         | WebSocket only |                                                                                                 |
 | `mega_getBlockWitness`                    | Available      | MegaETH-specific.                                                                               |
+| `mega_getMaxTxGasLimit`                   | Available      | MegaETH-specific; HTTP only.                                                                    |
 | `mega_getWithdrawalProof`                 | Available      | Alias routed to `eth_getWithdrawalProof`.                                                       |
 | `mega_outputAtBlock`                      | Available      | OP Stack output-root method.                                                                    |
 | `net_listening`                           | Available      |                                                                                                 |
@@ -142,6 +143,7 @@ Managed providers may expose additional methods.
 
 - [`eth_getWithdrawalProof`](./eth_getWithdrawalProof.md)
 - [`mega_getBlockWitness`](./mega_getBlockWitness.md)
+- [`mega_getMaxTxGasLimit`](./mega_getMaxTxGasLimit.md) — HTTP only
 - [`mega_getWithdrawalProof`](./mega_getWithdrawalProof.md)
 - [`mega_outputAtBlock`](./mega_outputAtBlock.md)
 - [`optimism_outputAtBlock`](./optimism_outputAtBlock.md)

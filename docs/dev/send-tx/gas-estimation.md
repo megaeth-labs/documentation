@@ -65,12 +65,12 @@ The public gateway adds a **60,000,000 compute-gas limit** to `eth_call` while p
 `eth_estimateGas` uses a different protection: the gateway calls the node's CPU-limited estimator with a source-default budget of **500,000,000 nanoseconds (0.5 seconds)**.
 It does not add the same 60M compute-gas override to gas estimation.
 
-An `eth_call` that exceeds its compute limit or an estimation that exceeds its CPU-time budget can fail even when the transaction's protocol gas limit would be valid.
+An `eth_call` that exceeds its compute limit or an estimation that exceeds its CPU-time budget can fail even when the transaction fits within the network's per-transaction gas and compute limits.
 There are two workarounds:
 
 1. **Set a manual gas limit.**
    Use the `--gas-limit` flag (see [Toolchain Configuration](#toolchain-configuration) below) to skip estimation entirely and submit the transaction with a known gas value.
-   You can determine the right value by simulating the transaction locally with [`mega-evme`](debugging.md#using-mega-evme), which has no gas cap and fully implements MegaETH's gas model.
+   You can determine the right value by simulating the transaction locally with [`mega-evme`](debugging.md#using-mega-evme), which has no gas cap and fully implements MegaETH's gas model, and query the current per-transaction ceiling with [`mega_getMaxTxGasLimit`](../rpc/reference/mega_getMaxTxGasLimit.md).
 2. **Use a managed RPC provider with a higher cap.**
    Managed RPC providers may use different compute and CPU-time policies for `eth_call` and `eth_estimateGas`.
    See the [RPC Providers](../tooling.md#rpc-providers) table for providers that support MegaETH.

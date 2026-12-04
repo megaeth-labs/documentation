@@ -47,7 +47,7 @@ curl -s https://mainnet.megaeth.com/rpc \
 
 {% hint style="warning" %}
 The public RPC runs `eth_estimateGas` through a CPU-limited estimator whose source-default budget is **0.5 seconds**.
-Long-running estimates can fail even when the transaction's protocol gas limit would be valid.
+Long-running estimates can fail even when the transaction fits within the network's per-transaction gas and compute limits.
 If this affects a large deployment, either set a manual gas limit or use a [managed RPC provider](../tooling.md#rpc-providers) with a different estimation policy.
 You can determine the exact gas needed by simulating locally with [`mega-evme`](debugging.md#simulating-a-new-transaction).
 {% endhint %}

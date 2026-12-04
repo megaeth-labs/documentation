@@ -8,7 +8,7 @@ MegaETH enforces seven resource limits on transactions and blocks.
 
 | Resource                     | Per-Transaction | Per-Block      | How it changes       |
 | ---------------------------- | --------------- | -------------- | -------------------- |
-| **Gas**                      | 10,000,000,000  | 10,000,000,000 | Sequencer-configured |
+| **Gas**                      | 5,000,000,000   | 10,000,000,000 | Sequencer-configured |
 | **Compute Gas**              | 200,000,000     | Unlimited      | Protocol constant    |
 | **Data Size**                | 12.5 MB         | 12.5 MB        | Protocol constant    |
 | **KV Updates**               | 500,000         | 500,000        | Protocol constant    |
@@ -19,12 +19,15 @@ MegaETH enforces seven resource limits on transactions and blocks.
 Note: "Unlimited" means no dedicated per-block limit exists for that resource, but it is still implicitly bounded by other per-block limits such as block gas limit and DA size.
 
 - **Protocol constants** can only change through a hardfork.
-- **Sequencer-configured** values reflect the current mainnet configuration and may change without a hardfork.
+- **Sequencer-configured** values reflect the current MegaETH Mainnet configuration and may change without a hardfork.
 - **Adaptive** values are adjusted by the sequencer at runtime, following the same mechanism as OP Stack's [DA Footprint Block Limit](https://specs.optimism.io/protocol/jovian/exec-engine.html#da-footprint-block-limit).
 
 ## Resource Definitions
 
-- **Gas** — the total gas (compute + storage) a transaction may consume. Uses the same semantics as the block gas limit and transaction gas limit of standard Ethereum. See [Gas Model](gas-model.md).
+- **Gas** — the total gas (compute + storage) a transaction may consume.
+  MegaEVM has no protocol-level total per-transaction gas cap, while the sequencer caps per-transaction gas below the block gas limit (currently 5,000,000,000 on MegaETH Mainnet and 1,000,000,000 on MegaETH Testnet — 50% of each network's block gas limit) to leave headroom for synthesized post-transaction native oracle updates and block packing.
+  Query the live per-transaction limit dynamically with [`mega_getMaxTxGasLimit`](../rpc/reference/mega_getMaxTxGasLimit.md).
+  See [Gas Model](gas-model.md).
 - **[Compute Gas](gas-model.md#compute-gas-costs)** — the computational component of gas, identical to Ethereum's gas definition.
 - **Data Size** — the total bytes that need to be transmitted and stored for a transaction, including calldata, event logs (topics and data), storage writes (40 bytes per write), account updates (40 bytes each), and deployed contract code.
 - **KV Updates** — the number of distinct state entries (accounts and storage slots) modified by a transaction. Repeated updates to the same entry count as one.
