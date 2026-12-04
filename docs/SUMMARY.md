@@ -83,6 +83,7 @@
     - [eth_uninstallFilter](dev/rpc/reference/eth_uninstallFilter.md)
     - [eth_unsubscribe](dev/rpc/reference/eth_unsubscribe.md)
     - [mega_getBlockWitness](dev/rpc/reference/mega_getBlockWitness.md)
+    - [mega_getMaxTxGasLimit](dev/rpc/reference/mega_getMaxTxGasLimit.md)
     - [mega_getWithdrawalProof](dev/rpc/reference/mega_getWithdrawalProof.md)
     - [mega_outputAtBlock](dev/rpc/reference/mega_outputAtBlock.md)
     - [net_listening](dev/rpc/reference/net_listening.md)

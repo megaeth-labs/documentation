@@ -49,13 +49,14 @@ See the [Contract Limits specification](https://docs.megaeth.com/spec/megaevm/co
 ### What limits apply to `eth_call` and `eth_estimateGas`?
 
 The public gateway adds a 60,000,000 compute-gas limit to `eth_call`.
-It preserves the caller's total `gas` field, so this is a compute limit rather than a replacement total-gas limit.
+It preserves the caller's total `gas` field (subject to the node's `rpc_gas_cap`), so this is a compute limit rather than a replacement total-gas limit.
 
 `eth_estimateGas` instead uses the node's CPU-limited estimator; the gateway's source default is 500,000,000 nanoseconds (0.5 seconds).
 It does not add the same 60M compute-gas override.
 
-These RPC simulation limits are _different_ from the protocol per-transaction gas limit of 10,000,000,000.
-Managed RPC providers may allow higher limits.
+These RPC simulation limits are separate from the network's execution and transaction-pool limits: MegaEVM enforces a 200,000,000 protocol-level per-transaction compute gas limit with no protocol-level total per-transaction gas cap, while the sequencer enforces a configurable per-transaction total gas limit below the block gas limit (currently 5,000,000,000 on MegaETH Mainnet out of a 10,000,000,000 block gas limit, and 1,000,000,000 on MegaETH Testnet out of a 2,000,000,000 block gas limit).
+Query the live per-transaction gas limit with [`mega_getMaxTxGasLimit`](rpc/reference/mega_getMaxTxGasLimit.md), or see [Resource Limits](execution/resource-limits.md).
+Managed RPC providers may allow higher simulation limits.
 
 ### What is the maximum number of transactions I can have in the txpool?
 
@@ -68,7 +69,8 @@ To avoid leaving transactions stuck in the pool, send transactions with nonces t
 
 MegaETH does not exercise a per-account transaction rate limit, but there are two main constraints:
 
-1. **Block gas limit.** Each EVM block has a maximum gas limit of 10 billion (10,000,000,000) gas. Given that the minimum gas cost per transaction is 60,000 gas (21,000 compute gas + 39,000 storage gas), the theoretical maximum number of transactions per block is 10,000,000,000 / 60,000 = 166,666.
+1. **Block gas limit.** Each EVM block on MegaETH Mainnet has a maximum gas limit of 10 billion (10,000,000,000) gas (2 billion on MegaETH Testnet).
+   Given that the minimum gas cost per transaction is 60,000 gas (21,000 compute gas + 39,000 storage gas), the theoretical maximum number of transactions per Mainnet block is 10,000,000,000 / 60,000 = 166,666.
 2. **Execution throughput.** The practical limit also depends on the number of transactions the EVM can process per second. For native ETH transfers, this number is estimated to be around 100,000 transactions per second under ideal conditions.
 
 ### How do I check how many transactions are in the txpool?

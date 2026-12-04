@@ -29,7 +29,7 @@ description: Connect your wallet to MegaETH — chain parameters, RPC endpoints,
 | **RPC URL** | <code class="expression">space.vars.testnet_rpc</code> |
 | **Managed RPC** | [Alchemy](https://www.alchemy.com/) sells managed endpoints for higher rate limits |
 | **Block Time** | Mini-blocks: <code class="expression">space.vars.miniblock_time</code> / EVM blocks: <code class="expression">space.vars.evm_block_time</code> |
-| **Block Gas Limit** | <code class="expression">space.vars.block_gas_limit</code> gas per EVM block |
+| **Block Gas Limit** | <code class="expression">space.vars.testnet_block_gas_limit</code> gas per EVM block |
 | **Base Fee Per Gas** | <code class="expression">space.vars.base_fee_per_gas</code> |
 | **EIP-1559** | Base fee adjustment is effectively disabled |
 
