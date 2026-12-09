@@ -51,12 +51,14 @@ Use both the numeric code and message for diagnostics, but avoid matching only o
 
 ## MegaETH and gateway errors
 
-| Code     | Meaning                    | Typical cause                                                                          | Action                                                                         |
-| -------- | -------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `3`      | Execution reverted         | `eth_call` or `eth_estimateGas` reached an EVM revert.                                 | Inspect and decode `error.data`, then change the call inputs or state context. |
-| `4444`   | Pruned history unavailable | The serving node does not retain the requested historical state.                       | Use a newer block or an endpoint with the required history.                    |
-| `-32005` | Limit exceeded             | A public rate limit, WebSocket subscription cap, or server-capacity limit was reached. | Reduce concurrency or scope and retry with exponential backoff and jitter.     |
-| `-32099` | Payload too large          | The HTTP request body exceeds the applicable gateway limit.                            | Reduce the body or batch size.                                                 |
+| Code     | Meaning                    | Typical cause                                                                                                          | Action                                                                         |
+| -------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `3`      | Execution reverted         | `eth_call` or `eth_estimateGas` reached an EVM revert.                                                                 | Inspect and decode `error.data`, then change the call inputs or state context. |
+| `4`      | Receipt timeout            | A direct [`eth_sendRawTransactionSync`](./reference/eth_sendRawTransactionSync.md) call to an upgraded node timed out. | Check the receipt by transaction hash.                                         |
+| `4444`   | Pruned history unavailable | The serving node does not retain the requested state or required receipts.                                             | Use a newer block or an endpoint with the required history.                    |
+| `-32005` | Limit exceeded             | A public rate limit, WebSocket subscription cap, or server-capacity limit was reached.                                 | Reduce concurrency or scope and retry with exponential backoff and jitter.     |
+| `-32099` | Payload too large          | The HTTP request body exceeds the applicable gateway limit.                                                            | Reduce the body or batch size.                                                 |
+| `-32008` | Trace output limit         | The upgraded node’s opcode logger estimates that the trace exceeds its response limit.                                 | Request a smaller trace or select a narrower tracer.                           |
 
 See [Operations and limits](./operations-and-limits.md) for the public gateway thresholds.
 

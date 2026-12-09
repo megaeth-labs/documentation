@@ -70,9 +70,15 @@ The canonical Ethereum method uses the parameter and result contract documented 
 
 The node resolves a block number or tag and honors the `fullTransactions` response-shape flag. A missing block is represented by `null`.
 
+On the [upgraded node](../node-upgrade.md), `"pending"` returns the latest EVM block.
+To request the block certified on the node’s durable canonical chain, pass `["certified", false]` (or `true` for full transactions).
+The result is `null` if the chain has no such block.
+
 ### MegaETH Public Gateway
 
 The gateway returns `null` immediately for `pending`. Other responses are streamed and cached; head-following tags use short-lived entries while fixed blocks are treated as immutable.
+
+On December 9, 2026, the public Mainnet endpoint returned `-32602` for `["certified", false]`.
 
 ## Errors
 
@@ -146,6 +152,7 @@ Outcome: null
 
 ## Sources
 
+- Node upgrade: [mega-reth implementation at `178574b`](https://github.com/megaeth-labs/mega-reth/blob/178574b22fed5648afa123d71d0db411c7fb76b0/crates/megaeth/rpc/src/eth/replace.rs).
 - Spec: `git@github.com:ethereum/execution-apis.git @ d24f58b56dcd16ab0f0c70ec609bcc1c42750b51: src/eth/block.yaml`
 - Code: `git@github.com:megaeth-labs/mega-reth.git @ ab60376631228edab3a6df180f295280bad26e93: crates/rpc/rpc-eth-api/src/core.rs`
 - Code: `git@github.com:megaeth-labs/mega-rpc.git @ 06aa35aa95d569c227cc25d2aa12834eb0458aa0: workers/src/processors/simple-cache-processor.ts`

@@ -33,6 +33,8 @@ An EIP-1186-style account proof containing `accountProof`, `balance`, `codeHash`
 
 MegaETH implements this OP Stack withdrawal-proof extension for the L2-to-L1 message passer. It returns an EIP-1186-style account and storage proof.
 
+The upgraded proof implementation accepts only the L2ToL1MessagePasser address, `0x4200000000000000000000000000000000000016`.
+
 ### MegaETH Public Gateway
 
 The public gateway exposes this method and caches successful proofs for 30 minutes. All three positional parameters are required at the gateway.
@@ -41,10 +43,9 @@ The public gateway exposes this method and caches successful proofs for 30 minut
 
 The `| Scope |` column distinguishes method failures from gateway policy errors.
 
-No method-specific errors were observed.
-
 | Code     | Scope            | Message             | When it happens                                             |
 | -------- | ---------------- | ------------------- | ----------------------------------------------------------- |
+| `-32602` | Upgraded node    | Invalid params      | The requested address differs from L2ToL1MessagePasser.     |
 | `-32005` | Transport/policy | Rate limit exceeded | The caller exceeds the public gateway's simple read budget. |
 | `-32099` | Transport/policy | Payload too large   | The request body exceeds the 128 KiB public endpoint limit. |
 
@@ -85,6 +86,7 @@ Outcome: success
 
 ## Sources
 
+- Node upgrade: [mega-reth implementation at `178574b`](https://github.com/megaeth-labs/mega-reth/blob/178574b22fed5648afa123d71d0db411c7fb76b0/crates/megaeth/rpc/src/eth/api.rs).
 - Spec: EIP-1474 for JSON-RPC framing and error conventions; this method is an extension or legacy compatibility method.
 - Code: `git@github.com:megaeth-labs/mega-reth.git @ ab60376631228edab3a6df180f295280bad26e93: crates/megaeth/rpc/src/eth/ext.rs`
 - Code: `git@github.com:megaeth-labs/mega-rpc.git @ 06aa35aa95d569c227cc25d2aa12834eb0458aa0: workers/src/spec/methods.ts`
