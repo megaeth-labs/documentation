@@ -91,12 +91,12 @@ The gateway exposes this compatibility name and routes it and `realtime_sendRawT
 
 The `| Scope |` column distinguishes method failures from gateway policy errors.
 
-| Code     | Scope            | Message           | When it happens                                                                                                                     |
-| -------- | ---------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `4`      | Upgraded node    | Receipt timeout   | The direct node call reached its confirmation deadline.                                                                             |
-| `-32602` | Request          | Invalid params    | Raw transaction is malformed, undecodable, `timeoutMs` is invalid, or a second `timeoutMs` parameter is passed directly to the node |
-| `-32000` | Public gateway   | Server error      | Receipt not available before the wait window expired, or the node rejected the transaction                                          |
-| `-32099` | Transport/policy | Payload too large | The request body exceeds the 2.5 MiB public endpoint limit.                                                                         |
+| Code     | Scope            | Message           | When it happens                                                                            |
+| -------- | ---------------- | ----------------- | ------------------------------------------------------------------------------------------ |
+| `4`      | Upgraded node    | Receipt timeout   | The direct node call reached its confirmation deadline.                                    |
+| `-32602` | Request          | Invalid params    | Raw transaction is malformed, undecodable, or `timeoutMs` is invalid                       |
+| `-32000` | Public gateway   | Server error      | Receipt not available before the wait window expired, or the node rejected the transaction |
+| `-32099` | Transport/policy | Payload too large | The request body exceeds the 2.5 MiB public endpoint limit.                                |
 
 See also [Error Codes](../error-codes.md).
 
