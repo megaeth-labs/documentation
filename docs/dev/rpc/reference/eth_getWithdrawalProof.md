@@ -33,7 +33,7 @@ An EIP-1186-style account proof containing `accountProof`, `balance`, `codeHash`
 
 MegaETH implements this OP Stack withdrawal-proof extension for the L2-to-L1 message passer (`0x4200000000000000000000000000000000000016`) and returns an EIP-1186-style account and storage proof.
 
-On the [upgraded node](../node-upgrade.md), querying any other address returns `-32602` (`Invalid params`) instead of `-32603`.
+On the [upgraded node](../node-upgrade.md), querying any other address returns `-32602` (`Invalid params`) instead of `-32603`, and requests with more than 1,024 storage keys return `-32602`.
 
 ### MegaETH Public Gateway
 
@@ -43,11 +43,11 @@ The public gateway exposes this method and caches successful proofs for 30 minut
 
 The `| Scope |` column distinguishes method failures from gateway policy errors.
 
-| Code     | Scope            | Message             | When it happens                                             |
-| -------- | ---------------- | ------------------- | ----------------------------------------------------------- |
-| `-32602` | Upgraded node    | Invalid params      | The requested address differs from L2ToL1MessagePasser.     |
-| `-32005` | Transport/policy | Rate limit exceeded | The caller exceeds the public gateway's simple read budget. |
-| `-32099` | Transport/policy | Payload too large   | The request body exceeds the 128 KiB public endpoint limit. |
+| Code     | Scope            | Message             | When it happens                                                                         |
+| -------- | ---------------- | ------------------- | --------------------------------------------------------------------------------------- |
+| `-32602` | Upgraded node    | Invalid params      | The requested address differs from L2ToL1MessagePasser, or more than 1,024 keys passed. |
+| `-32005` | Transport/policy | Rate limit exceeded | The caller exceeds the public gateway's simple read budget.                             |
+| `-32099` | Transport/policy | Payload too large   | The request body exceeds the 128 KiB public endpoint limit.                             |
 
 See also [Error Codes](../error-codes.md).
 

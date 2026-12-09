@@ -70,7 +70,7 @@ The node defaults an omitted value to `latest`, but the public endpoint requires
 
 The current MegaETH node registers the withdrawal-proof implementation as `eth_getWithdrawalProof`; it does not register this `mega_*` alias.
 The node only generates withdrawal proofs for `L2ToL1MessagePasser` (`0x4200000000000000000000000000000000000016`).
-On the [upgraded node](../node-upgrade.md), querying any other address returns `-32602` (`Invalid params`) instead of `-32603`.
+On the [upgraded node](../node-upgrade.md), querying any other address returns `-32602` (`Invalid params`) instead of `-32603`, and requests with more than 1,024 storage keys return `-32602`.
 
 ### MegaETH Public Gateway
 
@@ -80,12 +80,12 @@ The gateway rewrites this alias to `eth_getWithdrawalProof` and caches successfu
 
 The `| Scope |` column distinguishes method failures from gateway policy errors.
 
-| Code     | Scope            | Message             | When it happens                                                                                                    |
-| -------- | ---------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `-32602` | Request          | Invalid params      | Invalid storage key, missing parameter, or wrong message passer address on the [upgraded node](../node-upgrade.md) |
-| `-32000` | Method           | Server error        | The requested block cannot be resolved                                                                             |
-| `-32005` | Transport/policy | Rate limit exceeded | The caller exceeds the public gateway's simple read budget.                                                        |
-| `-32099` | Transport/policy | Payload too large   | The request body exceeds the 128 KiB public endpoint limit.                                                        |
+| Code     | Scope            | Message             | When it happens                                                                                                                                    |
+| -------- | ---------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-32602` | Request          | Invalid params      | Invalid storage key, missing parameter, or wrong message passer address or more than 1,024 storage keys on the [upgraded node](../node-upgrade.md) |
+| `-32000` | Method           | Server error        | The requested block cannot be resolved                                                                                                             |
+| `-32005` | Transport/policy | Rate limit exceeded | The caller exceeds the public gateway's simple read budget.                                                                                        |
+| `-32099` | Transport/policy | Payload too large   | The request body exceeds the 128 KiB public endpoint limit.                                                                                        |
 
 See also [Error Codes](../error-codes.md).
 

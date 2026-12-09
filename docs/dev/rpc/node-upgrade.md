@@ -41,7 +41,7 @@ The public Mainnet endpoint returned `-32601` for both simulation methods on Dec
 ## Select block and transaction state
 
 - For whole blocks and receipt lists, `pending` resolves to the latest EVM block. State reads such as `eth_getBalance` and simulations such as [`eth_call`](./reference/eth_call.md) can still read streaming state. When a simulation builds a pending block, its timestamp defaults to the parent timestamp plus one second.
-- To read the certified block, use [`eth_getBlockByNumber("certified", false)`](./reference/eth_getBlockByNumber.md). Handle a `null` result when the durable canonical chain has no certified block.
+- To read the certified block, use [`eth_getBlockByNumber("certified", false)`](./reference/eth_getBlockByNumber.md). Only a full node running with `--block-certifier.enabled` records a certified block; other nodes (including `rpc-node`) always return `null`.
 - To simulate a call immediately **before** a transaction, put `txIndex` in the options object of `debug_traceCall`.
 - To read account state immediately **after** a transaction, pass `txIndex` as the second positional argument to `debug_accountAt` or `debug_accountInfoAt`. For a missing account, the first method returns `null` and the second returns zero balance, zero nonce, and empty code.
 - `eth_getAccount` can read retained state beyond the proof window. It and `debug_accountAt` return an all-zero `storageRoot` for an existing account.
@@ -74,7 +74,7 @@ Some registered placeholders still return `-32603`.
 The four uncle compatibility methods (`eth_getUncleCountByBlockHash`, `eth_getUncleCountByBlockNumber`, `eth_getUncleByBlockHashAndIndex`, and `eth_getUncleByBlockNumberAndIndex`) are restored instead of returning `-32004`.
 Count queries return `"0x0"` for a known block and `null` for an unknown block; uncle-by-index queries return `null`.
 
-[`eth_getWithdrawalProof`](./reference/eth_getWithdrawalProof.md) now returns `-32602` instead of `-32603` when queried for an address other than `L2ToL1MessagePasser` (`0x4200000000000000000000000000000000000016`).
+[`eth_getWithdrawalProof`](./reference/eth_getWithdrawalProof.md) now returns `-32602` instead of `-32603` when queried for an address other than `L2ToL1MessagePasser` (`0x4200000000000000000000000000000000000016`), and caps requests at 1,024 storage keys (`-32602` when exceeded).
 
 ## Update node automation
 

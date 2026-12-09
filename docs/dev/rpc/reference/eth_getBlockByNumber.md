@@ -72,7 +72,7 @@ The node resolves a block number or tag and honors the `fullTransactions` respon
 
 On the [upgraded node](../node-upgrade.md), `"pending"` returns the latest EVM block.
 To request the block certified on the node’s durable canonical chain, pass `["certified", false]` (or `true` for full transactions).
-The result is `null` if the chain has no such block.
+Only a full node running with `--block-certifier.enabled` records a certified block; other nodes (including `rpc-node`) always return `null`.
 
 ### MegaETH Public Gateway
 
