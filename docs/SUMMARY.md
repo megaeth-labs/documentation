@@ -39,6 +39,7 @@
   - [Type reference](dev/rpc/types.md)
   - [Error reference](dev/rpc/error-codes.md)
   - [Operations and limits](dev/rpc/operations-and-limits.md)
+  - [RPC client migration after v2.3.0](dev/rpc/node-upgrade.md)
   - [RPC Reference](dev/rpc/reference/README.md)
     - [debug_getHistoryTransactionCount](dev/rpc/reference/debug_getHistoryTransactionCount.md)
     - [debug_getRawHeader](dev/rpc/reference/debug_getRawHeader.md)

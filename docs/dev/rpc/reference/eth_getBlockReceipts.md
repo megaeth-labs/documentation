@@ -76,6 +76,8 @@ The canonical Ethereum method uses the parameter and result contract documented 
 
 The node returns all receipts for the selected block. The response can be large because MegaETH blocks can contain many transactions.
 
+On the [upgraded node](../node-upgrade.md), `"pending"` selects the latest EVM block and returns its receipts.
+
 ### MegaETH Public Gateway
 
 The gateway returns `null` immediately for `pending`, streams large responses, and caches successful results for up to 30 minutes. The method is in the IO-heavy read tier.
@@ -148,6 +150,7 @@ Outcome: success
 
 ## Sources
 
+- Node upgrade: [mega-reth implementation at `178574b`](https://github.com/megaeth-labs/mega-reth/blob/178574b22fed5648afa123d71d0db411c7fb76b0/crates/megaeth/rpc/src/eth/api.rs).
 - Spec: `git@github.com:ethereum/execution-apis.git @ d24f58b56dcd16ab0f0c70ec609bcc1c42750b51: src/eth/block.yaml`
 - Code: `git@github.com:megaeth-labs/mega-reth.git @ ab60376631228edab3a6df180f295280bad26e93: crates/rpc/rpc-eth-api/src/core.rs`
 - Code: `git@github.com:megaeth-labs/mega-rpc.git @ 06aa35aa95d569c227cc25d2aa12834eb0458aa0: workers/src/processors/simple-cache-processor.ts`

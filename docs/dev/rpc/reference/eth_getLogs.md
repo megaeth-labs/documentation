@@ -89,6 +89,9 @@ The canonical Ethereum method uses the parameter and result contract documented 
 
 The node applies the standard address/topic filter and enforces canonical block-selector encoding. Backend retention can still affect historical ranges.
 
+On the [upgraded node](../node-upgrade.md), a query succeeds if the requested receipts are retained, even when unrelated history has been pruned.
+During a reorg, the node uses the same block hash for the receipts and their transaction hashes.
+
 ### MegaETH Public Gateway
 
 The gateway places the method in the IO-heavy tier, routes older explicit ranges to its ClickHouse-backed log service when configured, streams the response, and caches only cache-safe filters. There is no gateway block-range cap, but backend row, time, or memory limits can still make very large queries incomplete or fail.
@@ -97,13 +100,14 @@ The gateway places the method in the IO-heavy tier, routes older explicit ranges
 
 The `| Scope |` column distinguishes method failures from gateway policy errors.
 
-| Code     | Scope            | Message             | When it happens                                                        |
-| -------- | ---------------- | ------------------- | ---------------------------------------------------------------------- |
-| `-32602` | Request          | Invalid params      | Filter is malformed or combines `blockHash` with `fromBlock`/`toBlock` |
-| `-32001` | Method           | Resource not found  | Provided `blockHash` cannot be resolved                                |
-| `-32000` | Method           | Server error        | Query range is too large for the endpoint                              |
-| `-32005` | Transport/policy | Rate limit exceeded | The caller exceeds the public gateway's IO-heavy read budget.          |
-| `-32099` | Transport/policy | Payload too large   | The request body exceeds the 128 KiB public endpoint limit.            |
+| Code     | Scope            | Message                    | When it happens                                                          |
+| -------- | ---------------- | -------------------------- | ------------------------------------------------------------------------ |
+| `-32602` | Request          | Invalid params             | Filter is malformed or combines `blockHash` with `fromBlock`/`toBlock`   |
+| `4444`   | Method           | Pruned history unavailable | Required receipts are missing. Query an endpoint that retains the range. |
+| `-32001` | Method           | Resource not found         | Provided `blockHash` cannot be resolved                                  |
+| `-32000` | Method           | Server error               | Query range is too large for the endpoint                                |
+| `-32005` | Transport/policy | Rate limit exceeded        | The caller exceeds the public gateway's IO-heavy read budget.            |
+| `-32099` | Transport/policy | Payload too large          | The request body exceeds the 128 KiB public endpoint limit.              |
 
 See also [Error Codes](../error-codes.md).
 
@@ -158,6 +162,7 @@ Outcome: success
 
 ## Sources
 
+- Node upgrade: [mega-reth implementation at `178574b`](https://github.com/megaeth-labs/mega-reth/blob/178574b22fed5648afa123d71d0db411c7fb76b0/crates/rpc/rpc/src/eth/filter.rs).
 - Spec: `git@github.com:ethereum/execution-apis.git @ d24f58b56dcd16ab0f0c70ec609bcc1c42750b51: src/eth/filter.yaml`
 - Code: `git@github.com:megaeth-labs/mega-reth.git @ ab60376631228edab3a6df180f295280bad26e93: crates/rpc/rpc-eth-api/src/filter.rs`
 - Code: `git@github.com:megaeth-labs/mega-rpc.git @ 06aa35aa95d569c227cc25d2aa12834eb0458aa0: workers/src/processors/eth-logs-processor.ts`

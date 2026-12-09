@@ -6,8 +6,8 @@ description: "Returns an uncle block by parent block number and uncle index."
 
 ## Summary
 
-Returns an uncle block selected by its parent block number or tag and index.
-MegaETH blocks do not contain proof-of-work uncles, so the method returns `null` for valid MegaETH blocks.
+Looks up an uncle by block and index.
+The public Mainnet endpoint returned `-32004` on December 9, 2026.
 
 ## Parameters
 
@@ -18,8 +18,7 @@ MegaETH blocks do not contain proof-of-work uncles, so the method returns `null`
 
 ## Result
 
-The result is a block object or `null` when no uncle exists at the selected index.
-On MegaETH, `null` is expected and does not mean that the parent block itself is missing.
+The [upgraded node](../node-upgrade.md) returns `null` for every index because MegaETH blocks contain no uncles.
 
 ## Comparison with Ethereum Standard JSON-RPC
 
@@ -29,38 +28,37 @@ The method returns the uncle header at the selected index as a block object with
 
 ### MegaETH Node Behavior
 
-MegaETH inherits the compatibility method, but its proof-of-stake L2 blocks do not contain proof-of-work uncles.
+MegaETH blocks form a single chain without uncles.
+The upgraded node implements this method for Ethereum client compatibility.
 
 ### MegaETH Public Gateway
 
-The gateway may cache immutable selections and treats head tags as dynamic.
-A lookup at index zero for the `latest` block returned `null` on July 24, 2026.
+The Mainnet endpoint rejected the example below with `-32004` on December 9, 2026.
 
 ## Errors
 
 The `| Scope |` column distinguishes method failures from gateway policy errors.
 
-| Code     | Scope            | Message           | When it happens                                      |
-| -------- | ---------------- | ----------------- | ---------------------------------------------------- |
-| `-32602` | Method           | Invalid params    | The block selector or index is missing or malformed. |
-| `-32099` | Transport/policy | Payload too large | The request exceeds the public endpoint body limit.  |
-
-No method-specific errors were observed for a canonical lookup.
+| Code     | Scope            | Message              | When it happens                                         |
+| -------- | ---------------- | -------------------- | ------------------------------------------------------- |
+| `-32004` | Public Mainnet   | Method not supported | The serving endpoint rejects this compatibility method. |
+| `-32602` | Method           | Invalid params       | The block selector or index is missing or malformed.    |
+| `-32099` | Transport/policy | Payload too large    | The request exceeds the public endpoint body limit.     |
 
 ## Examples
 
 Endpoint: `https://mainnet.megaeth.com/rpc`
 
-Capture date: July 24, 2026
+Capture date: December 9, 2026
 
-Outcome: null
+Outcome: error
 
 ```json
 {
   "jsonrpc": "2.0",
   "id": 1,
   "method": "eth_getUncleByBlockNumberAndIndex",
-  "params": ["latest", "0x0"]
+  "params": ["0x1", "0x0"]
 }
 ```
 
@@ -68,10 +66,14 @@ Outcome: null
 {
   "jsonrpc": "2.0",
   "id": 1,
-  "result": null
+  "error": {
+    "code": -32004,
+    "message": "eth_getUncleByBlockNumberAndIndex is not supported on MegaETH"
+  }
 }
 ```
 
 ## Sources
 
-- Probe: MegaETH Mainnet public endpoint, July 24, 2026
+- Node upgrade: [mega-reth implementation at `178574b`](https://github.com/megaeth-labs/mega-reth/blob/178574b22fed5648afa123d71d0db411c7fb76b0/crates/rpc/rpc-eth-api/src/core.rs).
+- Probe: MegaETH Mainnet public endpoint, December 9, 2026

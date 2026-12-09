@@ -69,6 +69,8 @@ The node defaults an omitted value to `latest`, but the public endpoint requires
 ### MegaETH Node Behavior
 
 The current MegaETH node registers the withdrawal-proof implementation as `eth_getWithdrawalProof`; it does not register this `mega_*` alias.
+The node only generates withdrawal proofs for `L2ToL1MessagePasser` (`0x4200000000000000000000000000000000000016`).
+On the [upgraded node](../node-upgrade.md), querying any other address returns `-32602` (`Invalid params`) instead of `-32603`, and requests with more than 1,024 storage keys return `-32602`.
 
 ### MegaETH Public Gateway
 
@@ -78,12 +80,12 @@ The gateway rewrites this alias to `eth_getWithdrawalProof` and caches successfu
 
 The `| Scope |` column distinguishes method failures from gateway policy errors.
 
-| Code     | Scope            | Message             | When it happens                                                                     |
-| -------- | ---------------- | ------------------- | ----------------------------------------------------------------------------------- |
-| `-32602` | Request          | Invalid params      | A storage key is not a valid 32-byte hex string, or required parameters are missing |
-| `-32000` | Method           | Server error        | The requested block cannot be resolved                                              |
-| `-32005` | Transport/policy | Rate limit exceeded | The caller exceeds the public gateway's simple read budget.                         |
-| `-32099` | Transport/policy | Payload too large   | The request body exceeds the 128 KiB public endpoint limit.                         |
+| Code     | Scope            | Message             | When it happens                                                                                                                                    |
+| -------- | ---------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-32602` | Request          | Invalid params      | Invalid storage key, missing parameter, or wrong message passer address or more than 1,024 storage keys on the [upgraded node](../node-upgrade.md) |
+| `-32000` | Method           | Server error        | The requested block cannot be resolved                                                                                                             |
+| `-32005` | Transport/policy | Rate limit exceeded | The caller exceeds the public gateway's simple read budget.                                                                                        |
+| `-32099` | Transport/policy | Payload too large   | The request body exceeds the 128 KiB public endpoint limit.                                                                                        |
 
 See also [Error Codes](../error-codes.md).
 
@@ -122,6 +124,7 @@ Outcome: success
 
 ## Sources
 
+- Node upgrade: [mega-reth implementation at `178574b`](https://github.com/megaeth-labs/mega-reth/blob/178574b22fed5648afa123d71d0db411c7fb76b0/crates/megaeth/rpc/src/eth/api.rs).
 - Spec: EIP-1474 for JSON-RPC framing and error conventions; this method is an extension or legacy compatibility method.
 - Code: `git@github.com:megaeth-labs/mega-reth.git @ ab60376631228edab3a6df180f295280bad26e93: crates/megaeth/rpc/src/eth/ext.rs`
 - Code: `git@github.com:megaeth-labs/mega-rpc.git @ 06aa35aa95d569c227cc25d2aa12834eb0458aa0: workers/src/spec/methods.ts`

@@ -32,6 +32,8 @@ The canonical Ethereum method uses the parameter and result contract documented 
 
 The node resolves the number or tag and returns the block's transaction count. An unknown block produces `null`.
 
+On the [upgraded node](../node-upgrade.md), `"pending"` resolves to the latest EVM block.
+
 ### MegaETH Public Gateway
 
 The gateway caches successful fixed-block lookups for 30 minutes in the simple read tier.
@@ -75,6 +77,7 @@ Outcome: success
 
 ## Sources
 
+- Node upgrade: [mega-reth implementation at `178574b`](https://github.com/megaeth-labs/mega-reth/blob/178574b22fed5648afa123d71d0db411c7fb76b0/crates/megaeth/rpc/src/eth/api.rs).
 - Spec: `git@github.com:ethereum/execution-apis.git @ d24f58b56dcd16ab0f0c70ec609bcc1c42750b51: src/eth/block.yaml`
 - Code: `git@github.com:megaeth-labs/mega-reth.git @ ab60376631228edab3a6df180f295280bad26e93: crates/rpc/rpc-eth-api/src/core.rs`
 - Code: `git@github.com:megaeth-labs/mega-rpc.git @ 06aa35aa95d569c227cc25d2aa12834eb0458aa0: workers/src/spec/methods.ts`

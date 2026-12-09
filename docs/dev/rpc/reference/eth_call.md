@@ -148,6 +148,9 @@ The canonical Ethereum method uses the parameter and result contract documented 
 
 The node simulates the call against the selected state without persisting changes. MegaETH's execution model applies its multidimensional execution limits in addition to the gas field.
 
+On the [upgraded node](../node-upgrade.md), execution does not debit gas fees from the sender.
+If you omit `gas` and set a nonzero gas price, the sender’s balance still caps the gas available to the call.
+
 ### MegaETH Public Gateway
 
 The gateway routes the request to the compute pool, rewrites it to `mega_callWithBlock`, buffers the rewritten response, and does not cache it.
@@ -201,6 +204,7 @@ Outcome: success
 
 ## Sources
 
+- Node upgrade: [mega-reth implementation at `178574b`](https://github.com/megaeth-labs/mega-reth/blob/178574b22fed5648afa123d71d0db411c7fb76b0/crates/rpc/rpc-eth-api/src/helpers/call.rs).
 - Spec: `git@github.com:ethereum/execution-apis.git @ d24f58b56dcd16ab0f0c70ec609bcc1c42750b51: src/eth/execute.yaml`
 - Code: `git@github.com:megaeth-labs/mega-reth.git @ ab60376631228edab3a6df180f295280bad26e93: crates/megaeth/rpc/src/eth/api.rs`
 - Code: `git@github.com:megaeth-labs/mega-rpc.git @ 06aa35aa95d569c227cc25d2aa12834eb0458aa0: workers/src/processors/mega-call-with-block-processor.ts`

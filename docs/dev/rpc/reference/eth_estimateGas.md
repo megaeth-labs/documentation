@@ -95,6 +95,14 @@ Object keyed by address. Each value:
 
   Move a precompile to the specified address before `code` is applied.
 
+---
+
+**`blockOverrides`** object (optional fourth parameter, direct to an upgraded node)
+
+Override the simulated block environment, for example by setting `time` to a hex-encoded Unix timestamp in seconds.
+To keep the selected state unchanged, pass `[transaction, "latest", {}, blockOverrides]`.
+When calling `eth_estimateGasWithCpuLimit` directly, pass the overrides fifth, after the CPU limit in nanoseconds.
+
 ## Result
 
 **`result`** Quantity
@@ -111,9 +119,13 @@ The canonical Ethereum method uses the parameter and result contract documented 
 
 MegaETH's estimator uses a 60,000-gas intrinsic floor for a basic transfer and supports state overrides. The node also exposes a CPU-limited variant used by the public gateway.
 
+On the [upgraded node](../node-upgrade.md), estimation skips gas fee debits and does not cap the estimate by the sender’s balance when you omit `gas` and set a nonzero gas price.
+
 ### MegaETH Public Gateway
 
 The gateway routes the request to the compute pool and rewrites it to the node's `eth_estimateGasWithCpuLimit` method.
+The gateway forwards the transaction, block selector, and state overrides followed by its CPU limit.
+It does not forward a fourth client parameter.
 It does not cache the result and supplies an internal CPU-time limit whose source default is 500,000,000 nanoseconds (0.5 seconds).
 This is distinct from `eth_call`'s 60,000,000 compute-gas limit.
 The public endpoint permits a 1.5 MiB single-request body.
@@ -165,6 +177,8 @@ Outcome: success
 
 ## Sources
 
+- Gateway parameter mapping: [estimate gas processor](https://github.com/megaeth-labs/mega-rpc/blob/bc568614ca889445d09f89b7f0b733230b161d03/workers/src/processors/eth-estimate-gas-processor.ts).
+- Node upgrade: [mega-reth implementation at `178574b`](https://github.com/megaeth-labs/mega-reth/blob/178574b22fed5648afa123d71d0db411c7fb76b0/crates/megaeth/rpc/src/eth/replace.rs).
 - Spec: `git@github.com:ethereum/execution-apis.git @ d24f58b56dcd16ab0f0c70ec609bcc1c42750b51: src/eth/execute.yaml`
 - Code: `git@github.com:megaeth-labs/mega-reth.git @ ab60376631228edab3a6df180f295280bad26e93: crates/megaeth/rpc/src/eth/replace.rs`
 - Code: `git@github.com:megaeth-labs/mega-rpc.git @ 06aa35aa95d569c227cc25d2aa12834eb0458aa0: workers/src/spec/methods.ts`

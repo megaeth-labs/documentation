@@ -15,7 +15,7 @@ The public MegaETH endpoint supports this method. The standard, node, and gatewa
 **`block`** string **REQUIRED**
 
 Hex block number or tag (`earliest`, `latest`, `safe`, `finalized`).
-`pending` is not supported.
+Direct calls to the [upgraded node](../node-upgrade.md) also accept `pending`.
 
 ## Result
 
@@ -32,22 +32,25 @@ Consecutive blocks with no transactions return the same value.
 
 ### MegaETH Node Behavior
 
-MegaETH adds this diagnostic method. It resolves the selected block and returns the cumulative transaction count through that block; `pending` is not a supported selector.
+MegaETH adds this diagnostic method to resolve the selected block and return the cumulative transaction count through that block.
+On the upgraded node, `pending` resolves to the latest EVM block.
 
 ### MegaETH Public Gateway
 
 The public gateway exposes the method in the simple read tier and caches resolved results as immutable data for 30 minutes.
 
+The public Mainnet endpoint returned `-32001` for `pending` on December 9, 2026.
+
 ## Errors
 
 The `| Scope |` column distinguishes method failures from gateway policy errors.
 
-| Code     | Scope            | Message             | When it happens                                                                 |
-| -------- | ---------------- | ------------------- | ------------------------------------------------------------------------------- |
-| `-32001` | Method           | Resource not found  | Block selector cannot be resolved or unsupported tag such as `pending` was used |
-| `-32602` | Request          | Invalid params      | Invalid parameter shape                                                         |
-| `-32005` | Transport/policy | Rate limit exceeded | The caller exceeds the public gateway's simple read budget.                     |
-| `-32099` | Transport/policy | Payload too large   | The request body exceeds the 128 KiB public endpoint limit.                     |
+| Code     | Scope            | Message             | When it happens                                                          |
+| -------- | ---------------- | ------------------- | ------------------------------------------------------------------------ |
+| `-32001` | Method           | Resource not found  | Block selector cannot be resolved, including `pending` on public Mainnet |
+| `-32602` | Request          | Invalid params      | Invalid parameter shape                                                  |
+| `-32005` | Transport/policy | Rate limit exceeded | The caller exceeds the public gateway's simple read budget.              |
+| `-32099` | Transport/policy | Payload too large   | The request body exceeds the 128 KiB public endpoint limit.              |
 
 See also [Error Codes](../error-codes.md).
 
@@ -78,6 +81,7 @@ Outcome: success
 
 ## Sources
 
+- Node upgrade: [handler implementation](https://github.com/megaeth-labs/mega-reth/blob/178574b22fed5648afa123d71d0db411c7fb76b0/crates/megaeth/rpc/src/debug.rs) and [regression test](https://github.com/megaeth-labs/mega-reth/blob/178574b22fed5648afa123d71d0db411c7fb76b0/crates/megaeth/rpc/src/eth/api.rs).
 - Spec: EIP-1474 for JSON-RPC framing and error conventions; this method is an extension or legacy compatibility method.
 - Code: `git@github.com:megaeth-labs/mega-reth.git @ ab60376631228edab3a6df180f295280bad26e93: crates/megaeth/rpc/src/debug.rs`
 - Code: `git@github.com:megaeth-labs/mega-rpc.git @ 06aa35aa95d569c227cc25d2aa12834eb0458aa0: workers/src/spec/methods.ts`

@@ -14,6 +14,7 @@ Start with the shared guides below, then use the RPC Reference for individual me
 - [Type reference](./types.md) — hexadecimal quantities, byte strings, addresses, hashes, and selectors.
 - [Error reference](./error-codes.md) — standard, Ethereum, MegaETH, and public-gateway errors.
 - [Operations and limits](./operations-and-limits.md) — rate limits, payload caps, caching, and WebSocket limits.
+- [RPC client migration after v2.3.0](./node-upgrade.md) — changes for clients connecting to an upgraded node.
 
 ## RPC Reference
 

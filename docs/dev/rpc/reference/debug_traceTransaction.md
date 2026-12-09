@@ -32,6 +32,9 @@ The method reconstructs the transaction's pre-execution state, replays the trans
 MegaETH provides geth-compatible opcode and named tracers.
 Tracing a system transaction may expose MegaETH system-contract calls.
 
+On the [upgraded node](../node-upgrade.md), `4byteTracer` returns selector counts and `muxTracer` returns results keyed by tracer name.
+With `callTracer`, a keyless deployment includes contract creation and constructor calls under `KeylessDeploy`.
+
 ### MegaETH Public Gateway
 
 The public gateway streams this method's response and requires both positional parameters.
@@ -40,11 +43,13 @@ The public gateway streams this method's response and requires both positional p
 
 The `| Scope |` column distinguishes method failures from gateway policy errors.
 
-| Code     | Scope            | Message           | When it happens                                                                         |
-| -------- | ---------------- | ----------------- | --------------------------------------------------------------------------------------- |
-| `-32602` | Method           | Invalid params    | The hash or trace configuration is missing or malformed.                                |
-| `-32000` | Method           | Server error      | The transaction or required history is unavailable, a timeout occurs, or tracing fails. |
-| `-32099` | Transport/policy | Payload too large | The request exceeds the public endpoint body limit.                                     |
+| Code     | Scope            | Message            | When it happens                                                                                              |
+| -------- | ---------------- | ------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `-32602` | Method           | Invalid params     | The hash or trace configuration is missing or malformed.                                                     |
+| `-32004` | Upgraded node    | Unsupported tracer | The request selects `erc7562Tracer` or a JavaScript tracer.                                                  |
+| `-32008` | Upgraded node    | Trace too large    | Estimated opcode logger output exceeds `--rpc.max-response-size`, including nested keyless deployment steps. |
+| `-32000` | Method           | Server error       | The transaction or required history is unavailable, a timeout occurs, or tracing fails.                      |
+| `-32099` | Transport/policy | Payload too large  | The request exceeds the public endpoint body limit.                                                          |
 
 ## Examples
 
@@ -84,5 +89,6 @@ The nested call frame is abbreviated below.
 
 ## Sources
 
+- Node upgrade: [mega-reth implementation at `178574b`](https://github.com/megaeth-labs/mega-reth/blob/178574b22fed5648afa123d71d0db411c7fb76b0/crates/megaeth/rpc/src/debug.rs).
 - Spec: [Ethereum Execution APIs, `src/debug/trace.yaml`](https://github.com/ethereum/execution-apis/blob/50d1e5e0b6f5a5046e45421e5c84497ab6e55e6c/src/debug/trace.yaml)
 - Probe: MegaETH Mainnet public endpoint, July 24, 2026

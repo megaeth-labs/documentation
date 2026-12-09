@@ -38,6 +38,9 @@ Each bundle result is an array containing one object per transaction; a successf
 
 The MegaETH node executes bundles in order against a shared evolving simulation state and returns a nested result array.
 
+On the [upgraded node](../node-upgrade.md), execution does not debit gas fees from the sender.
+If a call omits `gas` and sets a nonzero gas price, the sender’s balance still caps the gas available to that call.
+
 ### MegaETH Public Gateway
 
 The gateway accepts two to four positional parameters, limits requests to 100 bundles and 100 total transactions, and limits each call to 60,000,000 compute gas.
@@ -92,4 +95,5 @@ Outcome: success
 
 ## Sources
 
+- Node upgrade: [mega-reth implementation at `178574b`](https://github.com/megaeth-labs/mega-reth/blob/178574b22fed5648afa123d71d0db411c7fb76b0/crates/rpc/rpc-eth-api/src/helpers/call.rs).
 - Probe: MegaETH Mainnet public endpoint, July 24, 2026

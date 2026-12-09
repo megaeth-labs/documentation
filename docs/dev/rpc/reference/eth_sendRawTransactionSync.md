@@ -22,7 +22,8 @@ Signed raw transaction bytes.
 **`timeoutMs`** number
 
 Client wait budget in milliseconds.
-When omitted, the node uses its 5-second default; the public gateway caps explicit values at `3000` (3 s).
+This optional parameter applies to the public gateway, which caps it at `3000` (3 s).
+When omitted on that path, the real-time handler uses its 5-second default.
 
 ## Result
 
@@ -74,11 +75,13 @@ Additional fields include `cumulativeGasUsed`, `logsBloom`, `type`, and L1 fee f
 
 ### Ethereum Standard
 
-`eth_sendRawTransactionSync` is not part of the core Ethereum execution JSON-RPC API. It is a compatibility extension exposed by the MegaETH public gateway.
+[EIP-7966](https://eips.ethereum.org/EIPS/eip-7966) defines synchronous raw transaction submission and receipt timeout code `4`.
 
 ### MegaETH Node Behavior
 
-The current MegaETH node does not register this `eth_*` alias. Its native synchronous submission method is `realtime_sendRawTransaction`; the node waits up to 5 seconds by default for a real-time receipt.
+On the [upgraded node](../node-upgrade.md), pass only the signed transaction bytes.
+The node submits the transaction and waits for a receipt from a committed block until the configured deadline.
+If the wait expires, poll `eth_getTransactionReceipt` with the transaction hash before deciding whether to resubmit.
 
 ### MegaETH Public Gateway
 
@@ -90,8 +93,9 @@ The `| Scope |` column distinguishes method failures from gateway policy errors.
 
 | Code     | Scope            | Message           | When it happens                                                                            |
 | -------- | ---------------- | ----------------- | ------------------------------------------------------------------------------------------ |
+| `4`      | Upgraded node    | Receipt timeout   | The direct node call reached its confirmation deadline.                                    |
 | `-32602` | Request          | Invalid params    | Raw transaction is malformed, undecodable, or `timeoutMs` is invalid                       |
-| `-32000` | Method           | Server error      | Receipt not available before the wait window expired, or the node rejected the transaction |
+| `-32000` | Public gateway   | Server error      | Receipt not available before the wait window expired, or the node rejected the transaction |
 | `-32099` | Transport/policy | Payload too large | The request body exceeds the 2.5 MiB public endpoint limit.                                |
 
 See also [Error Codes](../error-codes.md).
@@ -146,7 +150,8 @@ Outcome: success
 
 ## Sources
 
-- Spec: EIP-1474 for JSON-RPC framing and error conventions; this method is an extension or legacy compatibility method.
+- Node upgrade: [mega-reth implementation at `178574b`](https://github.com/megaeth-labs/mega-reth/blob/178574b22fed5648afa123d71d0db411c7fb76b0/crates/rpc/rpc-eth-api/src/helpers/transaction.rs).
+- Spec: [EIP-7966 synchronous transaction submission](https://eips.ethereum.org/EIPS/eip-7966).
 - Code: `git@github.com:megaeth-labs/mega-reth.git @ ab60376631228edab3a6df180f295280bad26e93: crates/megaeth/rpc/src/realtime.rs`
 - Code: `git@github.com:megaeth-labs/mega-rpc.git @ 06aa35aa95d569c227cc25d2aa12834eb0458aa0: workers/src/sequencer-guard/single-tx.ts`
 - Probe: MegaETH Mainnet public endpoint, July 24, 2026
