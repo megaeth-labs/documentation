@@ -62,7 +62,7 @@ Methods that read block or state data may accept a block number encoded as `Quan
 
 On upgraded nodes, [`eth_getBlockByNumber`](./reference/eth_getBlockByNumber.md) and [`eth_getBlockReceipts`](./reference/eth_getBlockReceipts.md) resolve `pending` to the latest EVM block.
 The public Mainnet gateway returned `null` for both pending block queries on December 9, 2026.
-Only the upgraded node’s `eth_getBlockByNumber` documents the additional `certified` selector.
+Only the upgraded node’s `eth_getBlockByNumber` accepts the additional `certified` selector.
 
 Some methods also accept an EIP-1898 block selector object containing `blockHash` or `blockNumber`.
 Check the method page before using the object form because support is method-specific.

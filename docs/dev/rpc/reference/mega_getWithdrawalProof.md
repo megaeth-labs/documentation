@@ -69,8 +69,8 @@ The node defaults an omitted value to `latest`, but the public endpoint requires
 ### MegaETH Node Behavior
 
 The current MegaETH node registers the withdrawal-proof implementation as `eth_getWithdrawalProof`; it does not register this `mega_*` alias.
-
-The upgraded proof implementation accepts only the L2ToL1MessagePasser address, `0x4200000000000000000000000000000000000016`.
+The node only generates withdrawal proofs for `L2ToL1MessagePasser` (`0x4200000000000000000000000000000000000016`).
+On the [upgraded node](../node-upgrade.md), querying any other address returns `-32602` (`Invalid params`) instead of `-32603`.
 
 ### MegaETH Public Gateway
 

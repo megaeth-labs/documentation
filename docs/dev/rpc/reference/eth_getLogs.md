@@ -103,7 +103,7 @@ The `| Scope |` column distinguishes method failures from gateway policy errors.
 | Code     | Scope            | Message                    | When it happens                                                          |
 | -------- | ---------------- | -------------------------- | ------------------------------------------------------------------------ |
 | `-32602` | Request          | Invalid params             | Filter is malformed or combines `blockHash` with `fromBlock`/`toBlock`   |
-| `4444`   | Upgraded node    | Pruned history unavailable | Required receipts are missing. Query an endpoint that retains the range. |
+| `4444`   | Method           | Pruned history unavailable | Required receipts are missing. Query an endpoint that retains the range. |
 | `-32001` | Method           | Resource not found         | Provided `blockHash` cannot be resolved                                  |
 | `-32000` | Method           | Server error               | Query range is too large for the endpoint                                |
 | `-32005` | Transport/policy | Rate limit exceeded        | The caller exceeds the public gateway's IO-heavy read budget.            |

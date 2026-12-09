@@ -31,9 +31,9 @@ An EIP-1186-style account proof containing `accountProof`, `balance`, `codeHash`
 
 ### MegaETH Node Behavior
 
-MegaETH implements this OP Stack withdrawal-proof extension for the L2-to-L1 message passer. It returns an EIP-1186-style account and storage proof.
+MegaETH implements this OP Stack withdrawal-proof extension for the L2-to-L1 message passer (`0x4200000000000000000000000000000000000016`) and returns an EIP-1186-style account and storage proof.
 
-The upgraded proof implementation accepts only the L2ToL1MessagePasser address, `0x4200000000000000000000000000000000000016`.
+On the [upgraded node](../node-upgrade.md), querying any other address returns `-32602` (`Invalid params`) instead of `-32603`.
 
 ### MegaETH Public Gateway
 

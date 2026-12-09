@@ -31,6 +31,8 @@ The method returns the canonical RLP representation of the selected block header
 MegaETH exposes the method through its debug namespace and accepts a block number or tag.
 The encoded header includes the fields used by the selected MegaETH hardfork.
 
+On the [upgraded node](../node-upgrade.md), `"pending"` resolves to the latest EVM block header.
+
 ### MegaETH Public Gateway
 
 The public gateway forwards this method through its compute pool and may cache immutable block selections.
@@ -74,5 +76,6 @@ The RLP value is abbreviated below.
 
 ## Sources
 
+- Node upgrade: [mega-reth implementation at `178574b`](https://github.com/megaeth-labs/mega-reth/blob/178574b22fed5648afa123d71d0db411c7fb76b0/crates/rpc/rpc/src/debug.rs).
 - Spec: [Ethereum Execution APIs, `src/debug/getters.yaml`](https://github.com/ethereum/execution-apis/blob/50d1e5e0b6f5a5046e45421e5c84497ab6e55e6c/src/debug/getters.yaml)
 - Probe: MegaETH Mainnet public endpoint, July 24, 2026

@@ -54,10 +54,10 @@ Managed providers may expose additional methods.
 | `eth_getTransactionByHash`                | Available      |                                                                                                 |
 | `eth_getTransactionCount`                 | Available      |                                                                                                 |
 | `eth_getTransactionReceipt`               | Available      |                                                                                                 |
-| `eth_getUncleByBlockHashAndIndex`         | Unavailable    | Public Mainnet returned `-32004` on December 9, 2026.                                           |
-| `eth_getUncleByBlockNumberAndIndex`       | Unavailable    | Public Mainnet returned `-32004` on December 9, 2026.                                           |
-| `eth_getUncleCountByBlockHash`            | Unavailable    | Public Mainnet returned `-32004` on December 9, 2026.                                           |
-| `eth_getUncleCountByBlockNumber`          | Unavailable    | Public Mainnet returned `-32004` on December 9, 2026.                                           |
+| `eth_getUncleByBlockHashAndIndex`         | Unavailable    | Public Mainnet returned `-32004` on December 9, 2026; restored on the upgraded node.            |
+| `eth_getUncleByBlockNumberAndIndex`       | Unavailable    | Public Mainnet returned `-32004` on December 9, 2026; restored on the upgraded node.            |
+| `eth_getUncleCountByBlockHash`            | Unavailable    | Public Mainnet returned `-32004` on December 9, 2026; restored on the upgraded node.            |
+| `eth_getUncleCountByBlockNumber`          | Unavailable    | Public Mainnet returned `-32004` on December 9, 2026; restored on the upgraded node.            |
 | `eth_getWithdrawalProof`                  | Available      | OP Stack withdrawal proof method.                                                               |
 | `eth_maxPriorityFeePerGas`                | Available      |                                                                                                 |
 | `eth_mining`                              | Unavailable    | The node reports the method as unimplemented.                                                   |

@@ -52,10 +52,11 @@ The public Mainnet endpoint returned `-32601` for both simulation methods on Dec
 When reading `mega_getValidatedChain()`, read `validated` in place of `tip`.
 It also replaces the removed `mega_getLastValidatedBlock` query.
 The response describes the range `(anchor, validated]`.
-Each endpoint is either `null` or an object containing `blockNumber` and `blockHash`.
+Each endpoint is either `null` or an object containing only `blockNumber` and `blockHash` (unlike `mega_getLastValidatedBlock`, it does not include `parentHash`).
 
 If your validator reports progress to a node running with `--rpc.accept-validated-blocks`, replace `mega_setValidatedBlocks` with `mega_setValidatedChain(anchor, validated)`.
-Pass the trusted starting block and a higher validated block as block reference objects.
+Pass the validator’s actual trusted starting block as `anchor` and a higher validated block as `validated`, each as a block reference object.
+Do not carry over a legacy genesis `first_block` when the validator started validating at a higher block, because the range `(anchor, validated]` would overstate validated progress.
 Check `result.accepted` before recording a successful report.
 
 ## Update tracer and method selection
@@ -70,6 +71,11 @@ Explicitly unsupported methods such as `eth_sendRawTransactionConditional`, `eth
 An unregistered method returns `-32601`.
 Some registered placeholders still return `-32603`.
 
+The four uncle compatibility methods (`eth_getUncleCountByBlockHash`, `eth_getUncleCountByBlockNumber`, `eth_getUncleByBlockHashAndIndex`, and `eth_getUncleByBlockNumberAndIndex`) are restored instead of returning `-32004`.
+Count queries return `"0x0"` for a known block and `null` for an unknown block; uncle-by-index queries return `null`.
+
+[`eth_getWithdrawalProof`](./reference/eth_getWithdrawalProof.md) now returns `-32602` instead of `-32603` when queried for an address other than `L2ToL1MessagePasser` (`0x4200000000000000000000000000000000000016`).
+
 ## Update node automation
 
 - In `admin_nodeInfo` and `admin_peers`, `id` is the Keccak-256 hash of the public key, encoded as 64 hex characters without a prefix. Update stored IDs and parsers that expect a public key.
@@ -78,13 +84,15 @@ Some registered placeholders still return `-32603`.
 
 ## Use the additional node methods
 
-| Task                           | Method                      | What to expect                                                                                                                            |
-| ------------------------------ | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Simulate a transaction bundle  | `eth_callBundle`            | Simulates the supplied transactions together.                                                                                             |
-| Complete a transaction request | `eth_fillTransaction`       | Fills missing transaction fields.                                                                                                         |
-| Inspect pending transactions   | `eth_pendingTransactions`   | Local and external pending transactions in the serving node’s pool, excluding queued and private transactions.                            |
-| Read storage in bulk           | `eth_getStorageValues`      | Up to 1,024 slots per request across accounts.                                                                                            |
-| Read fee and fork information  | `eth_baseFee`, `eth_config` | The next block’s base fee and the EIP-7910 fork configuration, respectively.                                                              |
-| Look up contract bytecode      | `debug_dbGet`               | Pass a 33-byte key formed from byte `0x63` followed by the code hash. A missing entry returns `null` and an invalid key returns `-32602`. |
+| Task                           | Method                      | What to expect                                                                                                                                                                          |
+| ------------------------------ | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Simulate a transaction bundle  | `eth_callBundle`            | Simulates the supplied transactions together.                                                                                                                                           |
+| Complete a transaction request | `eth_fillTransaction`       | Fills missing transaction fields.                                                                                                                                                       |
+| Inspect pending transactions   | `eth_pendingTransactions`   | Local and external pending transactions in the serving node’s pool, excluding queued and private transactions.                                                                          |
+| Read storage in bulk           | `eth_getStorageValues`      | Up to 1,024 slots per request across accounts.                                                                                                                                          |
+| Read fee and fork information  | `eth_baseFee`, `eth_config` | The next block’s base fee and the EIP-7910 fork configuration, respectively.                                                                                                            |
+| Look up contract bytecode      | `debug_dbGet`               | Pass a 33-byte key formed from byte `0x63` followed by the code hash, as `0x`-prefixed hex or a raw 33-byte string. A missing entry returns `null` and an invalid key returns `-32602`. |
 
-For gas fee handling and optional block overrides, see [`eth_call`](./reference/eth_call.md), [`eth_createAccessList`](./reference/eth_createAccessList.md), and [`eth_estimateGas`](./reference/eth_estimateGas.md).
+[`eth_call`](./reference/eth_call.md), [`eth_callMany`](./reference/eth_callMany.md), [`eth_createAccessList`](./reference/eth_createAccessList.md), and [`eth_estimateGas`](./reference/eth_estimateGas.md) simulate execution without debiting gas fees from the sender.
+When a request omits `gas` and sets a nonzero gas price, `eth_call`, `eth_callMany`, and `eth_createAccessList` still cap gas by the sender’s balance, whereas `eth_estimateGas` omits that cap.
+`eth_estimateGas` also accepts an optional fourth `blockOverrides` parameter (`eth_estimateGasWithCpuLimit` accepts it fifth, after the CPU limit).
