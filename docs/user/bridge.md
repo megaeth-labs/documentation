@@ -64,6 +64,9 @@ You can find them listed at the bottom of the [Rabbithole bridge page](https://r
 - [**Jumper**](https://jumper.xyz/) — multi-asset bridge and swap aggregator, powered by LI.FI
 - [**Relay**](https://relay.link/) — pay for any onchain action with any asset, across any chain
 
+If you need ETH for gas on MegaETH, use [Bitpont’s ETH route list](https://www.bitpont.com/bridge/tokens/evm-4326/eth/receive/) to find your source network and token.
+Enter an amount to check availability, then compare the minimum ETH you would receive and any separate fees before signing.
+
 {% hint style="info" %}
 For a full list of supported bridges, see [**fluffle.tools/bridge**](https://www.fluffle.tools/bridge).
 {% endhint %}
