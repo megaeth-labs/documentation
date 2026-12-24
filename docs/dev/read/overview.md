@@ -8,7 +8,7 @@ MegaETH supports standard Ethereum JSON-RPC reads for accounts, contracts, block
 Existing Ethereum libraries work without a MegaETH-specific read API.
 
 The main difference is freshness.
-Requests using `latest` or `pending` read from MegaETH's streaming state, which advances as mini-blocks are produced.
+State queries such as `eth_getBalance` using `latest` or `pending` read from MegaETH's streaming state, which advances as mini-blocks are produced.
 You can therefore read state updated within milliseconds without waiting for the next EVM block.
 
 ## Choose a read pattern
@@ -33,7 +33,7 @@ Use WebSocket subscriptions when your application needs updates as they happen o
 | Hexadecimal block number | Historical EVM block state | Repeats the state view for that block when retained by the endpoint. |
 
 No additional flag or header is required for real-time reads.
-Pass `latest` or `pending` to methods that accept a block selector.
+For block and block-receipt lookups, check the [method-specific block selectors](../rpc/types.md#block-selectors).
 
 Historical availability depends on the serving endpoint's retention.
 If an old state query returns code `4444`, see the [Error reference](../rpc/error-codes.md#historical-state-unavailable).

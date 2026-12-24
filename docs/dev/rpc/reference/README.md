@@ -1,11 +1,12 @@
 ---
-description: "Complete reference for the 52 JSON-RPC methods available through MegaETH's public HTTP and WebSocket endpoints."
+description: "JSON-RPC method availability and reference for MegaETH's public HTTP and WebSocket endpoints."
 ---
 
 # RPC Reference
 
 This reference documents the JSON-RPC methods available through the public MegaETH HTTP and WebSocket endpoints.
 Use [JSON-RPC](../README.md) for request framing, shared wire types, errors, and gateway limits.
+For direct connections to an upgraded mega-reth node, see [RPC client migration after v2.3.0](../node-upgrade.md).
 
 ## Available Methods
 
@@ -53,10 +54,10 @@ Managed providers may expose additional methods.
 | `eth_getTransactionByHash`                | Available      |                                                                                                 |
 | `eth_getTransactionCount`                 | Available      |                                                                                                 |
 | `eth_getTransactionReceipt`               | Available      |                                                                                                 |
-| `eth_getUncleByBlockHashAndIndex`         | Available      | Returns `null` for valid MegaETH blocks.                                                        |
-| `eth_getUncleByBlockNumberAndIndex`       | Available      | Returns `null` for valid MegaETH blocks.                                                        |
-| `eth_getUncleCountByBlockHash`            | Available      | Returns `0x0` for valid MegaETH blocks.                                                         |
-| `eth_getUncleCountByBlockNumber`          | Available      | Returns `0x0` for valid MegaETH blocks.                                                         |
+| `eth_getUncleByBlockHashAndIndex`         | Unavailable    | Public Mainnet returned `-32004` on December 9, 2026; restored on the upgraded node.            |
+| `eth_getUncleByBlockNumberAndIndex`       | Unavailable    | Public Mainnet returned `-32004` on December 9, 2026; restored on the upgraded node.            |
+| `eth_getUncleCountByBlockHash`            | Unavailable    | Public Mainnet returned `-32004` on December 9, 2026; restored on the upgraded node.            |
+| `eth_getUncleCountByBlockNumber`          | Unavailable    | Public Mainnet returned `-32004` on December 9, 2026; restored on the upgraded node.            |
 | `eth_getWithdrawalProof`                  | Available      | OP Stack withdrawal proof method.                                                               |
 | `eth_maxPriorityFeePerGas`                | Available      |                                                                                                 |
 | `eth_mining`                              | Unavailable    | The node reports the method as unimplemented.                                                   |

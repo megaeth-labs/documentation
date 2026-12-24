@@ -48,7 +48,8 @@ Refetch the receipt with `eth_getTransactionReceipt` after block sealing when a 
 
 ### MegaETH Node Behavior
 
-MegaETH adds this synchronous submission method. It returns a real-time receipt and uses the same node implementation as `eth_sendRawTransactionSync`.
+MegaETH adds this synchronous submission method. It returns a real-time receipt.
+On the upgraded node, a direct `eth_sendRawTransactionSync` call waits for a committed block receipt.
 
 ### MegaETH Public Gateway
 
