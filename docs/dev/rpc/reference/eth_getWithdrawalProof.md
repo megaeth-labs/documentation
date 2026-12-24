@@ -86,7 +86,7 @@ Outcome: success
 
 ## Sources
 
-- Node upgrade: [mega-reth implementation at `178574b`](https://github.com/megaeth-labs/mega-reth/blob/178574b22fed5648afa123d71d0db411c7fb76b0/crates/megaeth/rpc/src/eth/api.rs).
+- Node upgrade: `git@github.com:megaeth-labs/mega-reth.git @ 178574b22fed5648afa123d71d0db411c7fb76b0: crates/megaeth/rpc/src/eth/api.rs`
 - Spec: EIP-1474 for JSON-RPC framing and error conventions; this method is an extension or legacy compatibility method.
 - Code: `git@github.com:megaeth-labs/mega-reth.git @ ab60376631228edab3a6df180f295280bad26e93: crates/megaeth/rpc/src/eth/ext.rs`
 - Code: `git@github.com:megaeth-labs/mega-rpc.git @ 06aa35aa95d569c227cc25d2aa12834eb0458aa0: workers/src/spec/methods.ts`

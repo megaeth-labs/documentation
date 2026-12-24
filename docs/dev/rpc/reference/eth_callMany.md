@@ -95,5 +95,5 @@ Outcome: success
 
 ## Sources
 
-- Node upgrade: [mega-reth implementation at `178574b`](https://github.com/megaeth-labs/mega-reth/blob/178574b22fed5648afa123d71d0db411c7fb76b0/crates/rpc/rpc-eth-api/src/helpers/call.rs).
+- Node upgrade: `git@github.com:megaeth-labs/mega-reth.git @ 178574b22fed5648afa123d71d0db411c7fb76b0: crates/rpc/rpc-eth-api/src/helpers/call.rs`
 - Probe: MegaETH Mainnet public endpoint, July 24, 2026
