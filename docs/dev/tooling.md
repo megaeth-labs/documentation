@@ -40,6 +40,8 @@ description: Developer tooling and infrastructure partners on MegaETH — RPC pr
 | [Blockscout](https://megaeth.blockscout.com) | Supported |
 | [Explore Mega](https://exploremega.xyz)      | Supported |
 
+To read explorer data of MegaETH Testnet from code, or to verify contracts there, see the [Explorer API](explorer-api/README.md).
+
 ---
 
 ## Oracles
