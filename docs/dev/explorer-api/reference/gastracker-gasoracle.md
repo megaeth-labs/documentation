@@ -59,7 +59,7 @@ Capture date: December 23, 2026
 Outcome: success
 
 ```bash
-curl -sS -G https://EXPLORER_API_HOST/api \
+curl -sS -G https://testnet.megaeth.com/explorer/api \
   -d module=gastracker \
   -d action=gasoracle
 ```

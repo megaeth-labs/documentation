@@ -46,7 +46,7 @@ Capture date: December 23, 2026
 Outcome: success
 
 ```bash
-curl -sS -G https://EXPLORER_API_HOST/api \
+curl -sS -G https://testnet.megaeth.com/explorer/api \
   -d module=transaction \
   -d action=gettxreceiptstatus \
   -d txhash=0x7c9d47459589c67c49032fe6363e7e0bcafea259c28872b1aca99a1111a6b0fa

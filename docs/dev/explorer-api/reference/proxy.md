@@ -82,7 +82,7 @@ Capture date: December 23, 2026
 Outcome: success
 
 ```bash
-curl -sS -G https://EXPLORER_API_HOST/api \
+curl -sS -G https://testnet.megaeth.com/explorer/api \
   -d module=proxy \
   -d action=eth_blockNumber
 ```
@@ -98,7 +98,7 @@ curl -sS -G https://EXPLORER_API_HOST/api \
 Outcome: success
 
 ```bash
-curl -sS -G https://EXPLORER_API_HOST/api \
+curl -sS -G https://testnet.megaeth.com/explorer/api \
   -d module=proxy \
   -d action=eth_getTransactionByBlockNumberAndIndex \
   -d tag=0x1312d00 \
@@ -136,7 +136,7 @@ Long values are shortened and end in `...`:
 Outcome: error of the node
 
 ```bash
-curl -sS -G https://EXPLORER_API_HOST/api \
+curl -sS -G https://testnet.megaeth.com/explorer/api \
   -d module=proxy \
   -d action=eth_call \
   -d to=0x72d4db19e3ae6f8ed47b5337ab00d69685277cf4 \

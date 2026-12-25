@@ -15,7 +15,7 @@ It takes the requests of Etherscan's API and answers in the same form, so an exi
 
 | Setting | Value                                                                           |
 | ------- | ------------------------------------------------------------------------------- |
-| Host    | <code class="expression">space.vars.testnet_explorer</code>                     |
+| Base    | <code class="expression">space.vars.testnet_explorer</code>                     |
 | Paths   | `/api`, or `/v2/api?chainid=6343` for clients of Etherscan's API V2             |
 | Methods | `GET` with a query, or `POST` with a form (`application/x-www-form-urlencoded`) |
 | Network | MegaETH Testnet only                                                            |
@@ -27,7 +27,7 @@ Scripts of any website can call the API from a browser.
 Every request names a `module` and an `action`:
 
 ```bash
-curl -sS -G https://EXPLORER_API_HOST/api \
+curl -sS -G https://testnet.megaeth.com/explorer/api \
   -d module=account \
   -d action=balance \
   -d address=0x7777777777777777777777777777777777777777
@@ -46,7 +46,7 @@ An empty parameter counts as missing.
 A parameter that is there twice with different values is an error.
 
 {% hint style="warning" %}
-**TODO before release:** replace `EXPLORER_API_HOST` (host of the API), `API_KEY_CONTACT` (where to get a key), `PUBLIC_RATE_LIMIT` and `RATE_LIMIT` (requests per minute without and with a key), and `BURST_LIMIT` (requests per second).
+**TODO before release:** replace `API_KEY_CONTACT` (where to get a key), `PUBLIC_RATE_LIMIT` and `RATE_LIMIT` (requests per minute without and with a key), and `BURST_LIMIT` (requests per second).
 {% endhint %}
 
 ## API key

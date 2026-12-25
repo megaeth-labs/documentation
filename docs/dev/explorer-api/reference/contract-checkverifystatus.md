@@ -46,7 +46,7 @@ Capture date: December 23, 2026
 Outcome: unknown GUID
 
 ```bash
-curl -sS -G https://EXPLORER_API_HOST/api \
+curl -sS -G https://testnet.megaeth.com/explorer/api \
   -d module=contract \
   -d action=checkverifystatus \
   -d guid=00000000-0000-4000-8000-000000000000

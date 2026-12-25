@@ -19,7 +19,7 @@ Remove your Etherscan key from the client, or replace it.
 To test the new host, ask for your limit:
 
 ```bash
-curl -sS -G https://EXPLORER_API_HOST/v2/api \
+curl -sS -G https://testnet.megaeth.com/explorer/v2/api \
   -d chainid=6343 \
   -d module=getapilimit \
   -d action=getapilimit

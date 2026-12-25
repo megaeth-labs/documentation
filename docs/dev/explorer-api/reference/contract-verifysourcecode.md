@@ -114,7 +114,7 @@ The file `input.json` has the standard JSON input of the compiler.
 Forge writes it with `forge verify-contract --show-standard-json-input`.
 
 ```bash
-curl -sS 'https://EXPLORER_API_HOST/api' \
+curl -sS 'https://testnet.megaeth.com/explorer/api' \
   -d module=contract \
   -d action=verifysourcecode \
   -d contractaddress=0x0a4351134bae6a303df5253c78447be26c9baf5f \

@@ -67,7 +67,7 @@ Capture date: December 23, 2026
 Outcome: success
 
 ```bash
-curl -sS -G https://EXPLORER_API_HOST/api \
+curl -sS -G https://testnet.megaeth.com/explorer/api \
   -d module=token \
   -d action=topholders \
   -d contractaddress=0x72d4db19e3ae6f8ed47b5337ab00d69685277cf4 \

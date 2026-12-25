@@ -8,7 +8,7 @@ Verification publishes the sources of a deployed contract, so that the explorer 
 Forge and Hardhat submit the sources through the [explorer API](./README.md), which takes the same requests as Etherscan.
 
 Before you begin, deploy the contract to MegaETH Testnet.
-Forge works without a key.
+Forge can work without a key.
 Hardhat stops when its key is empty, so get an [API key](./README.md#api-key) for it and put it into the environment variable `EXPLORER_API_KEY`.
 
 {% hint style="warning" %}
@@ -24,15 +24,30 @@ Run the command in the project from which you deployed, after `forge build`:
 forge verify-contract "$CONTRACT_ADDRESS" src/Example.sol:Example \
   --chain 6343 \
   --watch \
-  --verifier custom \
-  --verifier-url https://EXPLORER_API_HOST/api
+  --verifier sourcify \
+  --verifier-url https://testnet.megaeth.com/explorer/api/verification/
 ```
 
 With `--watch`, Forge waits for the result and prints `Contract successfully verified`.
 To verify at the deployment, pass the last two options and `--verify` to `forge create` or `forge script`.
-To use a key, add `--verifier-api-key "$EXPLORER_API_KEY"`.
 
-With `--verifier etherscan`, Forge does not start without a key.
+With a key, you can submit in the form of Etherscan's API instead:
+
+```bash
+forge verify-contract "$CONTRACT_ADDRESS" src/Example.sol:Example \
+  --chain 6343 \
+  --watch \
+  --verifier etherscan \
+  --verifier-url https://testnet.megaeth.com/explorer/api \
+  --etherscan-api-key "$EXPLORER_API_KEY"
+```
+
+If Forge ends with `Pending in queue`, send the same command again with `--retries 20`.
+
+{% hint style="warning" %}
+Always set `--verifier`.
+Without it, some versions of Forge also send your sources to the public sourcify.dev.
+{% endhint %}
 
 ## Hardhat
 
@@ -50,6 +65,7 @@ export default defineConfig({
   networks: {
     megaethTestnet: {
       type: "http",
+      chainType: "op",
       chainId: 6343,
       url: "https://carrot.megaeth.com/rpc",
     },
@@ -57,17 +73,21 @@ export default defineConfig({
   chainDescriptors: {
     6343: {
       name: "MegaETH Testnet",
+      chainType: "op",
       blockExplorers: {
         etherscan: {
           name: "MegaETH Testnet Explorer",
-          url: "https://EXPLORER_API_HOST",
-          apiUrl: "https://EXPLORER_API_HOST/api",
+          url: "https://testnet.megaeth.com/explorer",
+          apiUrl: "https://testnet.megaeth.com/explorer/api",
         },
       },
     },
   },
   verify: {
     etherscan: { apiKey: configVariable("EXPLORER_API_KEY") },
+    // Otherwise Hardhat can send the sources to these services as well.
+    blockscout: { enabled: false },
+    sourcify: { enabled: false },
   },
 });
 ```
@@ -101,12 +121,13 @@ module.exports = {
         network: "megaethTestnet",
         chainId: 6343,
         urls: {
-          apiURL: "https://EXPLORER_API_HOST/api",
-          browserURL: "https://EXPLORER_API_HOST",
+          apiURL: "https://testnet.megaeth.com/explorer/api",
+          browserURL: "https://testnet.megaeth.com/explorer",
         },
       },
     ],
   },
+  sourcify: { enabled: false },
 };
 ```
 
