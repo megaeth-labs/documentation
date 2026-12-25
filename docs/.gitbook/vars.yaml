@@ -6,7 +6,7 @@ mainnet_rpc: https://mainnet.megaeth.com/rpc
 testnet_rpc: https://carrot.megaeth.com/rpc
 mainnet_blockscout: https://megaeth.blockscout.com
 mainnet_etherscan: https://mega.etherscan.io
-testnet_etherscan: https://testnet-mega.etherscan.io
+testnet_explorer: https://testnet.megaeth.com/explorer
 network_status: https://uptime.megaeth.com
 mainnet_bridge: '0x0CA3A2FBC3D770b578223FBB6b062fa875a2eE75'
 block_gas_limit: 10,000,000,000
