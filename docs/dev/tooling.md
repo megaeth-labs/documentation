@@ -36,7 +36,6 @@ description: Developer tooling and infrastructure partners on MegaETH — RPC pr
 
 | Explorer                                     | Mainnet   |
 | -------------------------------------------- | --------- |
-| [Etherscan](https://mega.etherscan.io)       | Supported |
 | [Blockscout](https://megaeth.blockscout.com) | Supported |
 | [Explore Mega](https://exploremega.xyz)      | Supported |
 
