@@ -63,6 +63,7 @@ You can find them listed at the bottom of the [Rabbithole bridge page](https://r
 - [**Portal (Wormhole)**](https://portalbridge.com/) — bridge USDC, ETH, SOL, and 100+ tokens across 30+ chains
 - [**Jumper**](https://jumper.xyz/) — multi-asset bridge and swap aggregator, powered by LI.FI
 - [**Relay**](https://relay.link/) — pay for any onchain action with any asset, across any chain
+- [**GitFi**](https://gitfi.link/bridge/megaeth) — non-custodial swap and bridge to MegaETH from EVM networks and Solana
 
 {% hint style="info" %}
 For a full list of supported bridges, see [**fluffle.tools/bridge**](https://www.fluffle.tools/bridge).
