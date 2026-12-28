@@ -156,6 +156,7 @@ description: Developer tooling and infrastructure partners on MegaETH — RPC pr
 | [Ramp Network](https://ramp.network) | Fiat on-ramp                       | [Docs](https://docs.ramp.network) | Supported |
 | [Meridian](https://mrdn.finance/)    | x402 micropayments (agent economy) | —                                 | Supported |
 | [Halliday](https://halliday.xyz)     | Crypto payments, onramps & swaps   | [Docs](https://docs.halliday.xyz) | Supported |
+| [Swapper Finance](https://swapper.finance) | Deposit layer, onramp | [Docs](https://docs.swapper.finance/getting-started/quick-start) | Supported |
 
 ---
 
