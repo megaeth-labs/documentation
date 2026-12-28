@@ -97,6 +97,7 @@ description: Developer tooling and infrastructure partners on MegaETH — RPC pr
 | [Socket](https://socket.tech)             | [Docs](https://docs.socket.tech)                                             | Supported |
 | [Relay](https://relay.link)               | [Docs](https://docs.relay.link)                                              | Supported |
 | [GasZip](https://www.gas.zip)             | [Docs](https://www.gas.zip)                                                  | Supported |
+| [VIA Labs](https://vialabs.tech)          | [Docs](https://developer.vialabs.tech/docs/)                                 | Supported |
 
 ---
 
