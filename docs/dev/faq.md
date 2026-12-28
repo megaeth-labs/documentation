@@ -195,7 +195,7 @@ See [Contracts & Tokens](send-tx/contracts.md) for all token and contract addres
 
 ### How do I wrap the native (gas) token?
 
-To wrap the native token (ETH), use the WETH contract at [`0x4200000000000000000000000000000000000006`](https://megaeth.blockscout.com/address/0x4200000000000000000000000000000000000006) (OP Stack predeploy).
+To wrap the native token (ETH), use the WETH contract at [`0x4200000000000000000000000000000000000006`](https://mainnet.megaeth.com/explorer/address/0x4200000000000000000000000000000000000006) (OP Stack predeploy).
 
 Call `deposit()` and send ETH as `msg.value` — you'll receive an equivalent amount of WETH.
 See [Contracts & Tokens](send-tx/contracts.md#core) for the full list of core contract addresses.

@@ -97,7 +97,7 @@ Save the Ethereum transaction hash to track the deposit.
 
 After 5–20 minutes, check your balance or transaction on the block explorer:
 
-- **Mainnet:** [megaeth.blockscout.com](https://megaeth.blockscout.com)
+- **Mainnet:** [mainnet.megaeth.com/explorer](https://mainnet.megaeth.com/explorer)
 - **Testnet:** [testnet.megaeth.com/explorer](https://testnet.megaeth.com/explorer)
 
 {% endstep %}
