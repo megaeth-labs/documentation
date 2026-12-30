@@ -74,7 +74,7 @@ In MetaMask, Rabby, or any Ethereum-compatible wallet, go to **Settings → Netw
 | RPC URL | <code class="expression">space.vars.mainnet_rpc</code> |
 | Chain ID | <code class="expression">space.vars.mainnet_chain_id</code> |
 | Currency Symbol | ETH |
-| Block Explorer | <code class="expression">space.vars.mainnet_etherscan</code> |
+| Block Explorer | <code class="expression">space.vars.mainnet_explorer</code> |
 {% endtab %}
 
 {% tab title="Testnet" %}
@@ -103,8 +103,8 @@ Your wallet is now connected.
 {% tabs %}
 {% tab title="Mainnet" %}
 
+- [MegaETH Mainnet Explorer](https://mainnet.megaeth.com/explorer)
 - [Blockscout](https://megaeth.blockscout.com/)
-- [Etherscan](https://mega.etherscan.io)
   {% endtab %}
 
 {% tab title="Testnet" %}

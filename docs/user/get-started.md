@@ -22,7 +22,7 @@ In MetaMask, Rabby, or any Ethereum-compatible wallet, go to **Settings → Netw
 | **RPC URL** | <code class="expression">space.vars.mainnet_rpc</code> |
 | **Chain ID** | <code class="expression">space.vars.mainnet_chain_id</code> |
 | **Currency Symbol** | ETH |
-| **Block Explorer** | <code class="expression">space.vars.mainnet_etherscan</code> |
+| **Block Explorer** | <code class="expression">space.vars.mainnet_explorer</code> |
 {% endtab %}
 
 {% tab title="Testnet" %}
