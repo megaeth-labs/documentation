@@ -103,11 +103,12 @@ Object keyed by address. Each value:
 
 - **`gasUsed`** Quantity
 
-  Gas with the generated access list applied.
+  Gas used by the last execution pass.
 
 - **`error`** string
 
-  Execution error when the call reverts; may coexist with `accessList` and `gasUsed`.
+  A revert or out-of-gas error can accompany `accessList` and `gasUsed`.
+  If a pass runs out of gas, the returned list may be incomplete.
 
 ## Comparison with Ethereum Standard JSON-RPC
 
@@ -119,6 +120,13 @@ The canonical Ethereum method uses the parameter and result contract documented 
 
 The node executes the call in access-list collection mode and returns both the accessed addresses and storage keys and the resulting gas usage.
 
+On the [upgraded node](../node-upgrade.md), execution does not debit gas fees from the sender.
+If you omit `gas` and set a nonzero gas price, the sender’s balance still caps the gas available to collect the access list.
+
+Access list discovery and replay share a budget of twice `--rpc.gascap`, measured before refunds, with at most 16 passes.
+If another pass is required, the node must have enough budget for the full call gas limit.
+If the final pass runs out of gas, check `result.error` before using the list.
+
 ### MegaETH Public Gateway
 
 The gateway routes the method to the compute pool without response caching and permits a 1.5 MiB single-request body.
@@ -128,13 +136,14 @@ Unlike `eth_call`, gateway source does not add the separate 60,000,000 compute-g
 
 The `| Scope |` column distinguishes method failures from gateway policy errors.
 
-| Code     | Scope            | Message              | When it happens                                              |
-| -------- | ---------------- | -------------------- | ------------------------------------------------------------ |
-| `-32602` | Request          | Invalid params       | Malformed transaction object or block selector               |
-| `-32000` | Method           | Server error         | Pre-execution check failed (e.g. intrinsic gas too low)      |
-| `-32003` | Method           | Transaction rejected | Sender cannot cover gas and value in the selected state      |
-| `-32005` | Transport/policy | Rate limit exceeded  | The caller exceeds the public gateway's compute read budget. |
-| `-32099` | Transport/policy | Payload too large    | The request body exceeds the 1.5 MiB public endpoint limit.  |
+| Code     | Scope            | Message              | When it happens                                                                           |
+| -------- | ---------------- | -------------------- | ----------------------------------------------------------------------------------------- |
+| `-32602` | Request          | Invalid params       | Malformed transaction object or block selector                                            |
+| `-32000` | Method           | Server error         | Pre-execution check failed (e.g. intrinsic gas too low)                                   |
+| `-32000` | Upgraded node    | Access list limit    | A successful or reverting call needs another pass beyond the gas budget or 16-pass limit. |
+| `-32003` | Method           | Transaction rejected | Insufficient funds for the request in the selected state                                  |
+| `-32005` | Transport/policy | Rate limit exceeded  | The caller exceeds the public gateway's compute read budget.                              |
+| `-32099` | Transport/policy | Payload too large    | The request body exceeds the 1.5 MiB public endpoint limit.                               |
 
 See also [Error Codes](../error-codes.md).
 
@@ -174,6 +183,7 @@ Outcome: success
 
 ## Sources
 
+- Node upgrade: `git@github.com:megaeth-labs/mega-reth.git @ 178574b22fed5648afa123d71d0db411c7fb76b0: crates/rpc/rpc-eth-api/src/helpers/call.rs`
 - Spec: `git@github.com:ethereum/execution-apis.git @ d24f58b56dcd16ab0f0c70ec609bcc1c42750b51: src/eth/execute.yaml`
 - Code: `git@github.com:megaeth-labs/mega-reth.git @ ab60376631228edab3a6df180f295280bad26e93: crates/megaeth/rpc/src/eth/api.rs`
 - Code: `git@github.com:megaeth-labs/mega-rpc.git @ 06aa35aa95d569c227cc25d2aa12834eb0458aa0: workers/src/spec/methods.ts`

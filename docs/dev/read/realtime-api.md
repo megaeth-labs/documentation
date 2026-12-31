@@ -9,7 +9,7 @@ The Realtime API exposes these results through extensions to Ethereum JSON-RPC, 
 
 On a standard EVM chain, query methods like `eth_getBalance` or `eth_getTransactionReceipt` reflect state as of the most recent block — produced every few seconds.
 On MegaETH, these same methods reflect state as of the most recent [mini-block](../../mini-block.md) — produced every ~10ms.
-No special parameters are needed; using `latest` or `pending` as the block tag automatically queries against the most recent mini-block.
+For state queries such as `eth_getBalance`, use `latest` or `pending` to read the most recent mini-block.
 
 {% hint style="info" %}
 The Realtime API is an evolving standard.
@@ -23,7 +23,7 @@ Additional functionality will be added based on feedback.
 | [`eth_subscribe`](../rpc/reference/eth_subscribe.md)                             | Stream headers, logs, pending transactions, sync status, mini-blocks, and state changes over WebSocket | [Full reference](../rpc/reference/eth_subscribe.md)               |
 | [`realtime_sendRawTransaction`](../rpc/reference/realtime_sendRawTransaction.md) | Submit a transaction and get the receipt back in one call — no polling                                 | [Full reference](../rpc/reference/realtime_sendRawTransaction.md) |
 
-The following standard Ethereum methods also return real-time results on MegaETH — they query against the latest mini-block automatically when called with `latest` or `pending`:
+The following standard Ethereum methods also return real-time results on MegaETH.
 
 | Method                      | What it does            |
 | --------------------------- | ----------------------- |
@@ -77,7 +77,8 @@ On standard EVM chains, query methods reflect state as of the most recent EVM bl
 On MegaETH, the Realtime API queries against the most recent mini-block instead — produced every ~10ms.
 
 This means `eth_getBalance`, `eth_getTransactionReceipt`, `eth_call`, and other read methods return up-to-date results without any special parameters.
-Use `latest` or `pending` as the block tag and you get mini-block-level freshness automatically.
+Transaction and receipt lookups take a transaction hash.
+For methods that return whole EVM blocks or their receipt lists, see [block selectors](../rpc/types.md#block-selectors).
 
 Mini-blocks carry the same preconfirmation guarantee as EVM blocks.
 The sequencer treats them identically — results returned by the Realtime API are not "tentative" or "unconfirmed."

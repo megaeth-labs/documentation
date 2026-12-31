@@ -26,7 +26,8 @@ Hex block number or tag: `latest`, `safe`, `finalized`, `earliest`, `pending`.
 
 **`rewardPercentiles`** number[]
 
-Monotonically increasing values from `0` to `100`; omit to exclude `reward` from the result.
+Nondecreasing values from `0` to `100`, inclusive.
+Omit this parameter to exclude `reward` from the result.
 
 ## Result
 
@@ -62,7 +63,8 @@ The canonical Ethereum method uses the parameter and result contract documented 
 
 ### MegaETH Node Behavior
 
-The node implements the standard fee-history shape. The public gateway does not forward this method to the node, so node-derived fee history must not be inferred from public results.
+On the [upgraded node](../node-upgrade.md), an explicit `newestBlock` must be at or below the chain head.
+The node resolves `pending` to `latest`.
 
 ### MegaETH Public Gateway
 
@@ -72,11 +74,12 @@ The gateway synthesizes this response locally instead of querying a node. It acc
 
 The `| Scope |` column distinguishes method failures from gateway policy errors.
 
-| Code     | Scope            | Message             | When it happens                                                 |
-| -------- | ---------------- | ------------------- | --------------------------------------------------------------- |
-| `-32602` | Request          | Invalid params      | Invalid request shape or `blockCount` outside the allowed range |
-| `-32005` | Transport/policy | Rate limit exceeded | The caller exceeds the public gateway's simple read budget.     |
-| `-32099` | Transport/policy | Payload too large   | The request body exceeds the 128 KiB public endpoint limit.     |
+| Code     | Scope            | Message             | When it happens                                                                         |
+| -------- | ---------------- | ------------------- | --------------------------------------------------------------------------------------- |
+| `-32602` | Request          | Invalid params      | Invalid request shape or `blockCount` outside the allowed range                         |
+| `-32602` | Upgraded node    | Invalid params      | A percentile is outside 0–100, percentiles decrease, or `newestBlock` exceeds the head. |
+| `-32005` | Transport/policy | Rate limit exceeded | The caller exceeds the public gateway's simple read budget.                             |
+| `-32099` | Transport/policy | Payload too large   | The request body exceeds the 128 KiB public endpoint limit.                             |
 
 See also [Error Codes](../error-codes.md).
 
@@ -117,6 +120,7 @@ Outcome: success
 
 ## Sources
 
+- Node upgrade: `git@github.com:megaeth-labs/mega-reth.git @ 178574b22fed5648afa123d71d0db411c7fb76b0: crates/rpc/rpc-eth-api/src/helpers/fee.rs`
 - Spec: `git@github.com:ethereum/execution-apis.git @ d24f58b56dcd16ab0f0c70ec609bcc1c42750b51: src/eth/fee_market.yaml`
 - Code: `git@github.com:megaeth-labs/mega-reth.git @ ab60376631228edab3a6df180f295280bad26e93: crates/rpc/rpc-eth-api/src/core.rs`
 - Code: `git@github.com:megaeth-labs/mega-rpc.git @ 06aa35aa95d569c227cc25d2aa12834eb0458aa0: workers/src/processors/fee-history-processor.ts`
