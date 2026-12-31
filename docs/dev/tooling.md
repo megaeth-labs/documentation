@@ -34,11 +34,10 @@ description: Developer tooling and infrastructure partners on MegaETH — RPC pr
 
 ## Explorers
 
-| Explorer                                     | Mainnet   |
-| -------------------------------------------- | --------- |
-| [Etherscan](https://mega.etherscan.io)       | Supported |
-| [Blockscout](https://megaeth.blockscout.com) | Supported |
-| [Explore Mega](https://exploremega.xyz)      | Supported |
+| Explorer                                                         | Mainnet   |
+| ---------------------------------------------------------------- | --------- |
+| [MegaETH Mainnet Explorer](https://mainnet.megaeth.com/explorer) | Supported |
+| [Blockscout](https://megaeth.blockscout.com)                     | Supported |
 
 ---
 
