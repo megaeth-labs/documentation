@@ -38,7 +38,6 @@ description: Developer tooling and infrastructure partners on MegaETH — RPC pr
 | ---------------------------------------------------------------- | --------- |
 | [MegaETH Mainnet Explorer](https://mainnet.megaeth.com/explorer) | Supported |
 | [Blockscout](https://megaeth.blockscout.com)                     | Supported |
-| [Explore Mega](https://exploremega.xyz)                          | Supported |
 
 ---
 
