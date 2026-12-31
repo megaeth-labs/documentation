@@ -63,6 +63,7 @@ description: Developer tooling and infrastructure partners on MegaETH — RPC pr
 | [SQD](https://www.sqd.ai)         | [Docs](https://docs.sqd.dev/en/data/evm/megaeth-mainnet)                         | [Subsquid data lake / Portal API](https://docs.sqd.dev/en/data/evm/megaeth-mainnet), [Squid SDK](https://github.com/subsquid-labs/squid-megaeth-example)                                                                     | Supported |
 | [GoldRush](https://goldrush.dev)  | [Docs](https://goldrush.dev/docs/chains/megaeth)                                 | [Foundational API](https://goldrush.dev/docs/goldrush-foundational-api), [Streaming API](https://goldrush.dev/docs/goldrush-streaming-api)                                                                                   | Supported |
 | [Allium](https://allium.so)       | [Docs](https://docs.allium.so/historical-data/supported-blockchains/evm/megaeth) | [Historical Data](https://docs.allium.so/historical-data/supported-blockchains/evm/megaeth), [Realtime API](https://docs.allium.so/api/developer/overview), [Kafka Streams](https://docs.allium.so/api/datastreams/overview) | Supported |
+| [DexPaprika](https://dexpaprika.com) | [Docs](https://docs.dexpaprika.com)                                              | [DEX Pools, Tokens, and OHLCV API](https://dexpaprika.com/api/megaeth)                                                                                                                                                       | Supported |
 
 ---
 
